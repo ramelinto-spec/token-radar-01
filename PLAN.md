@@ -6,7 +6,52 @@ Hadiah total **$1.325**, juara 1 **$1.000**, 10 besar berbagi sisanya.
 Deadline: **Senin, 14 Des 2026, 18:00 WITA** (10:00 UTC). Hasil: 28 Des 2026.
 Syarat: Node.js 22.18+ dan browser — VM ini Node v24.22.1, terpenuhi.
 
-## Status (Sab 21 Nov 2026, 22:28 WITA)
+## Status (Sel 25 Nov 2026, ~18:38–19:00 WITA) — BOARD SELESAI DIBANGUN
+
+- **Keputusan pengguna 25 Nov 18:37 WITA: "Bangun board sekarang tanpa kit".**
+  Kit resmi TIDAK dipakai dan TIDAK pernah diekstrak (hash tarball tidak cocok
+  dengan `bundle_sha256` di `references/kit.json`; security hold). Dashboard
+  dibangun dari nol dengan HTML/CSS/JS sendiri.
+- **Board selesai** (`build_board.py`, stdlib-only, deterministik — dijalankan
+  3x, output byte-identik, sha256 `board.json`
+  `f153e6d498da2c3f27de844991d28cd9cbec5c923bb4795f76fece3f0584ade9`):
+  - `board.json` — **230 baris diranking** + 7 baris excluded + sensus + meta.
+    Sensus: 507 → 248 bertoken → 259 kandidat → 22 trap → 237 bersih →
+    230 diranking + 7 dikeluarkan. Top 5: Sentora Curator ~$54,3 jt,
+    Steakhouse Financial ~$47,7 jt, Tydro ~$46,8 jt (**rapuh** — change_7d
+    +293% di-clip), Veda ~$32,9 jt, Gauntlet ~$32,5 jt.
+  - `dashboard/` — `index.html` + `app.css` + `app.js` (data ter-embed,
+    offline penuh, tanpa CDN). Tabel sortable/filterable, drawer detail,
+    sandbox model (slider; rumus terverifikasi mereproduksi implied value
+    v2 untuk 237/237 baris), bagian metodologi + caveat, daftar excluded.
+  - `screenshots/` — `1-board.png` (1440×1400, 230 baris), `2-detail.png`
+    (drawer Sentora Curator), `3-filtered.png` (33 baris Risk Curators).
+    Diambil dari dashboard asli via Chromium headless + CDP
+    (`take_screenshots.py`). Catatan: `--screenshot`/`--dump-dom` satu tembak
+    tidak jalan di build Chromium ini; harus lewat remote-debugging-port
+    9222 + policy file WebGL (`hatch-webgl-allowed-domains-v1` + sha256).
+  - `dossier.json` — metodologi, sensus, log verifikasi manual, keterbatasan,
+    provenance. `README.md` + `LICENSE` (MIT) + `.gitignore` (kit.tar.gz
+    di-exclude). Repo git lokal: commit `cde480a` (52 file). **Belum push.**
+- **Verifikasi manual 25 Nov 2026** (`analysis/manual-verification-2026-11-25.json`):
+  20 besar bersih dicek lewat pencarian web. **Dikeluarkan 7**: Function FBTC
+  (FBTC/IFBTC), RocketSwap Anubis V2 (RCKT), Bittensor dTAO (TAO),
+  Nexus BTC (wrapped BTC), Hive Protocol (HIVE), GTBTC, Forward Industries SOL
+  (saham FWDI + FWDIB). **Dikonfirmasi tanpa token 13** (termasuk 4 besar +
+  Unit, Upshift, Nonce Capital, Tydro, Polymarket International, Symbiotic,
+  CIAN Yield Layer, RockawayX, Lightning Network — yang terakhir tidak bisa
+  di-farm karena tidak ada issuer). **3 dipertahankan dengan caveat
+  receipt-token**: Liquid Collective (LsETH), OnRe (ONyc), Tonstakers LSD
+  (tsTON) — tesisnya token governance di masa depan.
+- Farm plan: 9 verdict `farm`, 220 `thin`, 1 `skip` (Lightning Network).
+  214 baris `candidate_unverified` — hanya ~23 baris teratas yang diverifikasi
+  manual; sisanya rank model saja. Revenue 30d ter-join di 109/230 baris.
+- **Yang masih menghalangi submit** (deadline 14 Des 18:00 WITA): username
+  GitHub pengguna belum ada — repo belum bisa dibuat atas nama pengguna dan
+  belum bisa submit. API key make.fun habis 19 Des 2026 (perbarui sebelum
+  klaim; hasil 28 Des).
+
+## Status (Sab 21 Nov 2026, 22:28 WITA) — riwayat
 
 - News Image 19 Nov **sudah tutup** (tenggat 08:00 WITA hari ini, 23.343 entri
   masuk judging). Entri lokalnya tersimpan di `../news-image-20261119/`
