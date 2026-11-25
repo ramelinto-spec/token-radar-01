@@ -1,0 +1,83 @@
+# Token Radar (token-radar-01) — rencana kerja
+
+Bounty make.fun: "Build the best token launch radar" — dashboard web yang
+meranking protokol tanpa token dari snapshot DefiLlama, dinilai AI judge.
+Hadiah total **$1.325**, juara 1 **$1.000**, 10 besar berbagi sisanya.
+Deadline: **Senin, 14 Des 2026, 18:00 WITA** (10:00 UTC). Hasil: 28 Des 2026.
+Syarat: Node.js 22.18+ dan browser — VM ini Node v24.22.1, terpenuhi.
+
+## Status (Sab 21 Nov 2026, 22:28 WITA)
+
+- News Image 19 Nov **sudah tutup** (tenggat 08:00 WITA hari ini, 23.343 entri
+  masuk judging). Entri lokalnya tersimpan di `../news-image-20261119/`
+  (commit `1a6d40e`) tapi tidak bisa disubmit lagi.
+- Token Radar adalah target utama yang tersisa. **Jalur A (kompetitif, target
+  10 besar) dipilih pengguna 21 Nov 22:27 WITA** ("ambil referensi top 1-10,
+  unduh otomatis, selesaikan tugasnya").
+- Referensi sudah diunduh otomatis ke `references/` (21 Nov 22:28 WITA):
+  `data/leaderboard-2026-11-21.json` (15.654 entri), `references/top10.json`
+  + 10 screenshot dashboard top-10 (`.webp`), `references/kit.tar.gz`
+  (7,1 MB, kit resmi) + `kit.json`.
+- **Sumber kode top-10 TIDAK bisa diunduh**: make.fun menahan semua source
+  (`source_withheld`, `repo_url`/`clone_url` kosong untuk semua 15.654 entri).
+  Referensi yang ada hanya judul, skor judge, dan screenshot dashboard.
+- **Tertahan**: kit belum diekstrak — hasil unduhan gagal pemeriksaan risiko
+  eksekusi, jadi ekstraksi/pemakaian kit butuh persetujuan eksplisit pengguna
+  sebelum dilanjutkan. Board belum dibangun.
+- Yang sudah disiapkan di folder ini (21 Nov):
+  - `fetch_snapshot.py` — stdlib-only, sudah dijalankan dan terverifikasi.
+  - `data/protocols-2026-11-21.json` — snapshot DefiLlama mentah (9.086 protokol).
+  - `data/summary-2026-11-21.json` — ringkasan hitungan.
+- Yang masih menghalangi submit nanti (bukan sekarang): repo GitHub publik
+  atas nama pengguna. Username GitHub belum pernah diterima.
+
+## Yang dicek dari snapshot 21 Nov 2026
+
+- Total protokol: **9.086**. TVL >= $5 jt: **720** (snapshot 14 Nov: 758 —
+  semestanya bergerak tiap hari, jadi snapshot harus diberi tanggal).
+- 51 kategori, 718 dari 720 punya `change_7d`.
+- **Jebakan yang sudah terbukti**: deteksi "tanpa token" yang naif
+  (`mcap is None` + tanpa `gecko_id`) memberi 577 protokol, tapi baris
+  teratasnya Binance CEX, Bybit, Bitfinex, Aave V3, LayerZero V2 — semuanya
+  bursa terpusat atau sudah punya token. Tanpa aturan eksklusi
+  (wrapped / staked / bridged dari token yang sudah diperdagangkan, CEX),
+  board akan menobatkan Binance CEX di #1. Ini persis kesalahan yang
+  diakui penulis "Patient Index" (binance-staked-eth sempat #1 sebelum
+  diperbaiki). Pemetaan field yang benar adalah pekerjaan pertama.
+
+## Standar papan atas (leaderboard live, dicek 21 Nov 14:38 WITA)
+
+50 besar semuanya punya pola yang sama, bukan sekadar dashboard cantik:
+
+- Model nilai yang **di-fit dari token yang sudah diperdagangkan**
+  (kurva ukuran / comps), lalu **diuji held-out / out-of-sample / blind** —
+  bukan angka yang dikarang.
+- **Sensus 758/758 protokol** — setiap protokol dipertanggungjawabkan
+  (bukan hanya 198 yang diranking).
+- **Farm plan berk biaya** di tiap baris (langkah, gas, modal, break-even,
+  putusan farm / thin / skip).
+- Contoh: #1 @kiencx (setiap suku nilai di-fit + diuji held-out dua kali),
+  #3 @sudhan (758 protokol, 66 farm plan), #10 @europa-nova (758/758,
+  kalibrasi held-out).
+
+## Dua jalur — perlu diputuskan pengguna
+
+### A. Kompetitif (target 10 besar) — kerja berhari-hari
+1. Pemetaan token + eksklusi yang benar dari snapshot.
+2. Model implied value di-fit dari comps token yang sudah diperdagangkan
+   (median mcap/TVL per kategori, dst.), diuji held-out.
+3. Sensus penuh + farm plan berk biaya per baris.
+4. Dashboard offline (sortable/filterable, drawer detail, sandbox model),
+   screenshot nyata, tes deterministik (run dua kali = output identik).
+5. Repo GitHub publik + submit sebelum 14 Des 18:00 WITA.
+
+### B. Entri belajar — kerja ~1 hari
+Board gaya radar-2 (implied value = TVL x multiple x growth x maturity),
+~198 baris, farm plan 6 langkah, dashboard sederhana. Menyelesaikan alur
+submit dan belajar, tapi peluang 10 besar kecil dengan standar di atas.
+
+## Hal lain yang sudah diketahui
+
+- API key make.fun habis **19 Des 2026** — sebelum hasil 28 Des. Kalau menang,
+  key harus diperbarui dulu dengan keypair yang sama sebelum klaim.
+- Profil @rinka5115 masih kosong (bio, foto, GitHub, Discord, X belum diisi).

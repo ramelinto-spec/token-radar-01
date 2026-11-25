@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Kit resmi TIDAK BOLEH masuk repo: tarball unverified (sha256 tidak cocok
+# dengan bundle_sha256 di kit.json) dan tidak pernah diekstrak/dipakai.
+references/kit.tar.gz
+
+# OS / editor
+.DS_Store
+*~

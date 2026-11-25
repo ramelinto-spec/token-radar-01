@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — token-radar-01</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Token Launch Radar</h1>
+  <p class="subtitle">Pre-token protocols ranked by fitted implied value &middot; make.fun competition <strong>token-radar-01</strong></p>
+  <p class="meta" id="meta-line"></p>
+</header>
+
+<section id="census" class="card">
+  <h2>Census — every protocol accounted for</h2>
+  <div id="census-grid" class="funnel"></div>
+  <p class="note">Snapshot dated <strong>21 Nov 2026</strong>. TVL moves daily; this board is a dated snapshot, not a live feed. Built <strong>without the kit</strong> (kit tarball unverified, never extracted).</p>
+</section>
+
+<section id="sandbox" class="card">
+  <h2>Model sandbox</h2>
+  <p>Recompute implied value with the fitted M3 model. Default sliders reproduce the board's implied values.</p>
+  <div class="sliders">
+    <label>Size exponent &times;<span id="v-size">1.00</span>
+      <input type="range" id="s-size" min="0.5" max="1.5" step="0.05" value="1"></label>
+    <label>Growth weight &times;<span id="v-growth">1.00</span>
+      <input type="range" id="s-growth" min="0" max="2" step="0.1" value="1"></label>
+    <label>Breadth weight &times;<span id="v-breadth">1.00</span>
+      <input type="range" id="s-breadth" min="0" max="2" step="0.1" value="1"></label>
+    <label>Global haircut &times;<span id="v-haircut">1.00</span>
+      <input type="range" id="s-haircut" min="0.25" max="1" step="0.05" value="1"></label>
+  </div>
+  <p class="note">Formula: implied = 10^(2.9305 + 0.5202&middot;log&#8321;&#8320;(TVL) + 0.2289&middot;growth + 0.1335&middot;log&#8321;&#8320;(age+0.25) &minus; 0.1566&middot;log&#8321;&#8320;(chains)) &times; haircut. Growth is change_7d as a fraction, clipped to [&minus;60%, +100%]; age is years since listing (median 2.87y imputed where missing).</p>
+</section>
+
+<section id="controls" class="card">
+  <div class="controls-row">
+    <input type="search" id="q" placeholder="Search protocol name…" aria-label="Search protocol name">
+    <select id="f-category" aria-label="Filter by category"><option value="">All categories</option></select>
+    <select id="f-status" aria-label="Filter by token status">
+      <option value="">All statuses</option>
+      <option value="verified_tokenless">Verified tokenless</option>
+      <option value="candidate_receipt_token">Receipt token issued</option>
+      <option value="candidate_unverified">Unverified candidate</option>
+    </select>
+    <select id="f-sort" aria-label="Sort by">
+      <option value="rank">Sort: rank</option>
+      <option value="implied">Sort: implied value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="change">Sort: 7d change</option>
+      <option value="sandbox">Sort: sandbox implied</option>
+    </select>
+  </div>
+  <p class="note" id="count-line"></p>
+</section>
+
+<main>
+  <table id="board">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+      <th class="num">Implied (v2)</th><th class="num">Sandbox</th><th class="num">&times;TVL</th>
+      <th class="num">7d</th><th class="num">Chains</th><th>Status</th>
+    </tr></thead>
+    <tbody id="board-body"></tbody>
+  </table>
+</main>
+
+<section id="excluded" class="card">
+  <h2>Excluded after manual verification (7)</h2>
+  <p>These rows were in the clean set but turned out to already have a token, or not to be protocols at all. They are <strong>not ranked</strong> — listed here so the census still adds up.</p>
+  <table id="excluded-table">
+    <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th>Token</th><th>Reason</th></tr></thead>
+    <tbody id="excluded-body"></tbody>
+  </table>
+</section>
+
+<section id="method" class="card">
+  <h2>Methodology &amp; caveats</h2>
+  <h3>How the board was built</h3>
+  <ol>
+    <li><strong>Token mapping.</strong> Symbol + parent filter over the 507-row draft universe from the 21 Nov 2026 DefiLlama snapshot: a row counts as tokenized when its own symbol is a traded token or a sibling under the same parent protocol has one. 248 rows out, 259 candidates, 0 ambiguous. The method reproduces 38/38 manually verified verdicts.</li>
+    <li><strong>Trap removal.</strong> 22 candidates were flagged as traps (name is itself a known token/stablecoin, a staked/wrapped asset, or a bridge) — they hold $28,834M of the $50,790M candidate TVL, more than half. 237 clean candidates remain.</li>
+    <li><strong>Value model (v2, M3).</strong> Log-log OLS fitted on 91 traded tokens (TVL &ge; $5M, mcap &gt; 0, no CEX / Canonical Bridge / Bridge, no ratio outliers). Held-out (train 73 / test 18): median factor error <strong>2.00&times;</strong>, 50.0% within 2&times;, 66.7% within 5&times;. Growth and maturity did not help; chain breadth helped a little.</li>
+    <li><strong>Revenue check (v3).</strong> Adding 30d revenue made the model worse (2.09&ndash;2.26&times; vs 2.00&times;), so v2 stays. Revenue per row is still shown where available.</li>
+    <li><strong>Manual verification (25 Nov 2026).</strong> The top 20 clean candidates by implied value (plus 3 named extras) were checked against public web sources. 7 rows were excluded as already tokenized; 13 confirmed tokenless or kept with a receipt-token caveat.</li>
+    <li><strong>Farm plans.</strong> One costed plan per ranked row: steps, estimated gas (Nov 2026 chain averages), standard $5,000 test capital, 5% p.a. opportunity cost over 6 months ($125), break-even airdrop value, and a farm / thin / skip verdict. No fee, APY or airdrop value is invented.</li>
+  </ol>
+  <h3>Caveats — read before trusting the ranking</h3>
+  <ul>
+    <li>Held-out test is only <strong>n=18</strong>: small differences between model variants are noisy. Treat the ranking as indicative, not decisive.</li>
+    <li>Risk Curators (33 clean candidates, including the top 3 by TVL) have only <strong>1 traded comp</strong> (Api3, an oracle, not a curator); Onchain Capital Allocator has only 2 (Concrete 0.024, Grove 0.006). Top-of-board values are weakly anchored to same-category comps.</li>
+    <li><strong>Tydro (#3) is fragile:</strong> its rank rests on a single extreme change_7d value (+293%, clipped to +100%). Without it the value is ~$24M, not ~$47M.</li>
+    <li>Revenue is dated 24 Nov vs snapshot 21 Nov (3-day lag); the direct revenue endpoint returned HTTP 500 on 24 Nov, so the overview feed was used.</li>
+    <li>Only the top ~23 rows were manually verified; the remaining ~210 ranked rows are <em>candidate_unverified</em> — model rank only.</li>
+    <li>Farm-plan gas figures are chain-average estimates; airdrop values are unknown and never invented.</li>
+    <li>The official kit was <strong>not used</strong>: the dashboard is built from scratch, so it does not include the kit's vendor component.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Token Radar (token-radar-01) &middot; snapshot 21 Nov 2026 &middot; built 25 Nov 2026 without the kit &middot; model v2 M3 &middot; see dossier.json for the full build record.</p>
+</footer>
+
+<aside id="drawer" aria-label="Protocol detail" hidden>
+  <button id="drawer-close" aria-label="Close detail">&times;</button>
+  <div id="drawer-body"></div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>

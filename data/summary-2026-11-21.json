@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-21",
+  "source": "https://api.llama.fi/protocols",
+  "total_protocols": 9086,
+  "tvl_ge_5m": 720,
+  "tvl_ge_5m_mcap_none": 586,
+  "categories_ge_5m": 51,
+  "with_change_7d_ge_5m": 718,
+  "note": "no-token proxy (mcap None + no gecko_id) is unreliable; see docstring."
+}

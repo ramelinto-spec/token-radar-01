@@ -1,0 +1,503 @@
+{
+  "date": "2026-11-22",
+  "snapshot": "2026-11-21",
+  "source_snapshot": "data/protocols-2026-11-21.json (9,086 protocols)",
+  "method": "Each of the 38 manual_review_names from token-mapping-draft-2026-11-22.json was checked against the snapshot itself (symbol + parentProtocol fields). Only the two rows with symbol \"-\" and no parent token were checked on the web (marginfi, Ethena Pay).",
+  "manual_review_verdicts": [
+    {
+      "name": "LayerZero V2",
+      "tvl_usd": 17858783013.384804,
+      "category": "Bridge",
+      "snapshot_symbol": "ZRO",
+      "parent": "parent#layerzero",
+      "verdict": "HAS_TOKEN",
+      "token": "ZRO",
+      "evidence": "Snapshot 21 Nov 2026 symbol=ZRO, parent=parent#layerzero"
+    },
+    {
+      "name": "Aave V3",
+      "tvl_usd": 14240644557.496956,
+      "category": "Lending",
+      "snapshot_symbol": "AAVE",
+      "parent": "parent#aave",
+      "verdict": "HAS_TOKEN",
+      "token": "AAVE",
+      "evidence": "Snapshot 21 Nov 2026 symbol=AAVE, parent=parent#aave"
+    },
+    {
+      "name": "Morpho Blue",
+      "tvl_usd": 8922151993.730444,
+      "category": "Lending",
+      "snapshot_symbol": "MORPHO",
+      "parent": "parent#morpho",
+      "verdict": "HAS_TOKEN",
+      "token": "MORPHO",
+      "evidence": "Snapshot 21 Nov 2026 symbol=MORPHO, parent=parent#morpho"
+    },
+    {
+      "name": "Hyperliquid Earn",
+      "tvl_usd": 1353890678.5717685,
+      "category": "Lending",
+      "snapshot_symbol": "HYPE",
+      "parent": "parent#hyperliquid",
+      "verdict": "HAS_TOKEN",
+      "token": "HYPE",
+      "evidence": "Snapshot 21 Nov 2026 symbol=HYPE, parent=parent#hyperliquid"
+    },
+    {
+      "name": "Uniswap V3",
+      "tvl_usd": 1156341384.744424,
+      "category": "Dexs",
+      "snapshot_symbol": "UNI",
+      "parent": "parent#uniswap",
+      "verdict": "HAS_TOKEN",
+      "token": "UNI",
+      "evidence": "Snapshot 21 Nov 2026 symbol=UNI, parent=parent#uniswap"
+    },
+    {
+      "name": "Kamino Lend",
+      "tvl_usd": 1111159746.9865947,
+      "category": "Lending",
+      "snapshot_symbol": "KMNO",
+      "parent": "parent#kamino-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "KMNO",
+      "evidence": "Snapshot 21 Nov 2026 symbol=KMNO, parent=parent#kamino-finance"
+    },
+    {
+      "name": "Uniswap V4",
+      "tvl_usd": 983682048.6770595,
+      "category": "Dexs",
+      "snapshot_symbol": "UNI",
+      "parent": "parent#uniswap",
+      "verdict": "HAS_TOKEN",
+      "token": "UNI",
+      "evidence": "Snapshot 21 Nov 2026 symbol=UNI, parent=parent#uniswap"
+    },
+    {
+      "name": "Curve DEX",
+      "tvl_usd": 967149674.0139107,
+      "category": "Dexs",
+      "snapshot_symbol": "CRV",
+      "parent": "parent#curve-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "CRV",
+      "evidence": "Snapshot 21 Nov 2026 symbol=CRV, parent=parent#curve-finance"
+    },
+    {
+      "name": "Pendle V2",
+      "tvl_usd": 921685190.6994476,
+      "category": "Yield",
+      "snapshot_symbol": "PENDLE",
+      "parent": "parent#pendle",
+      "verdict": "HAS_TOKEN",
+      "token": "PENDLE",
+      "evidence": "Snapshot 21 Nov 2026 symbol=PENDLE, parent=parent#pendle"
+    },
+    {
+      "name": "Jupiter Lend",
+      "tvl_usd": 919729349.8948009,
+      "category": "Lending",
+      "snapshot_symbol": "JUP",
+      "parent": "parent#jupiter",
+      "verdict": "HAS_TOKEN",
+      "token": "JUP",
+      "evidence": "Snapshot 21 Nov 2026 symbol=JUP, parent=parent#jupiter"
+    },
+    {
+      "name": "Aave V4",
+      "tvl_usd": 793324966.9434166,
+      "category": "Lending",
+      "snapshot_symbol": "AAVE",
+      "parent": "parent#aave",
+      "verdict": "HAS_TOKEN",
+      "token": "AAVE",
+      "evidence": "Snapshot 21 Nov 2026 symbol=AAVE, parent=parent#aave"
+    },
+    {
+      "name": "Raydium AMM",
+      "tvl_usd": 764953022.9950712,
+      "category": "Dexs",
+      "snapshot_symbol": "RAY",
+      "parent": "parent#raydium",
+      "verdict": "HAS_TOKEN",
+      "token": "RAY",
+      "evidence": "Snapshot 21 Nov 2026 symbol=RAY, parent=parent#raydium"
+    },
+    {
+      "name": "Uniswap V2",
+      "tvl_usd": 640291911.6391919,
+      "category": "Dexs",
+      "snapshot_symbol": "UNI",
+      "parent": "parent#uniswap",
+      "verdict": "HAS_TOKEN",
+      "token": "UNI",
+      "evidence": "Snapshot 21 Nov 2026 symbol=UNI, parent=parent#uniswap"
+    },
+    {
+      "name": "Jupiter Perpetual Exchange",
+      "tvl_usd": 539871537.7989517,
+      "category": "Derivatives",
+      "snapshot_symbol": "JUP",
+      "parent": "parent#jupiter",
+      "verdict": "HAS_TOKEN",
+      "token": "JUP",
+      "evidence": "Snapshot 21 Nov 2026 symbol=JUP, parent=parent#jupiter"
+    },
+    {
+      "name": "Jupiter Staked SOL",
+      "tvl_usd": 336961411.79082024,
+      "category": "Liquid Staking",
+      "snapshot_symbol": "JUP",
+      "parent": "parent#jupiter",
+      "verdict": "HAS_TOKEN",
+      "token": "JUP",
+      "evidence": "Snapshot 21 Nov 2026 symbol=JUP, parent=parent#jupiter"
+    },
+    {
+      "name": "Ethena USDtb",
+      "tvl_usd": 314429051.28006804,
+      "category": "RWA",
+      "snapshot_symbol": "ENA",
+      "parent": "parent#ethena",
+      "verdict": "HAS_TOKEN",
+      "token": "ENA",
+      "evidence": "Snapshot 21 Nov 2026 symbol=ENA, parent=parent#ethena"
+    },
+    {
+      "name": "Orca DEX",
+      "tvl_usd": 244410106.01707023,
+      "category": "Dexs",
+      "snapshot_symbol": "ORCA",
+      "parent": "parent#orca",
+      "verdict": "HAS_TOKEN",
+      "token": "ORCA",
+      "evidence": "Snapshot 21 Nov 2026 symbol=ORCA, parent=parent#orca"
+    },
+    {
+      "name": "Aave Horizon RWA",
+      "tvl_usd": 222789537.43895155,
+      "category": "Lending",
+      "snapshot_symbol": "AAVE",
+      "parent": "parent#aave",
+      "verdict": "HAS_TOKEN",
+      "token": "AAVE",
+      "evidence": "Snapshot 21 Nov 2026 symbol=AAVE, parent=parent#aave"
+    },
+    {
+      "name": "Morpho Midnight",
+      "tvl_usd": 204499419.57817405,
+      "category": "Lending",
+      "snapshot_symbol": "MORPHO",
+      "parent": "parent#morpho",
+      "verdict": "HAS_TOKEN",
+      "token": "MORPHO",
+      "evidence": "Snapshot 21 Nov 2026 symbol=MORPHO, parent=parent#morpho"
+    },
+    {
+      "name": "Drift Staked SOL",
+      "tvl_usd": 182517133.71603176,
+      "category": "Liquid Staking",
+      "snapshot_symbol": "DRIFT",
+      "parent": "parent#drift",
+      "verdict": "HAS_TOKEN",
+      "token": "DRIFT",
+      "evidence": "Snapshot 21 Nov 2026 symbol=DRIFT, parent=parent#drift"
+    },
+    {
+      "name": "Hyperliquid HLP",
+      "tvl_usd": 151827970.98709464,
+      "category": "Derivatives",
+      "snapshot_symbol": "HYPE",
+      "parent": "parent#hyperliquid",
+      "verdict": "HAS_TOKEN",
+      "token": "HYPE",
+      "evidence": "Snapshot 21 Nov 2026 symbol=HYPE, parent=parent#hyperliquid"
+    },
+    {
+      "name": "Frax USD",
+      "tvl_usd": 89384449.47473359,
+      "category": "RWA",
+      "snapshot_symbol": "FRAX",
+      "parent": "parent#frax-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "FRAX",
+      "evidence": "Snapshot 21 Nov 2026 symbol=FRAX, parent=parent#frax-finance"
+    },
+    {
+      "name": "Curve LlamaLend",
+      "tvl_usd": 85586552.92826214,
+      "category": "Lending",
+      "snapshot_symbol": "CRV",
+      "parent": "parent#curve-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "CRV",
+      "evidence": "Snapshot 21 Nov 2026 symbol=CRV, parent=parent#curve-finance"
+    },
+    {
+      "name": "Hyperliquid Spot Orderbook",
+      "tvl_usd": 82607467.41109566,
+      "category": "Dexs",
+      "snapshot_symbol": "HYPE",
+      "parent": "parent#hyperliquid",
+      "verdict": "HAS_TOKEN",
+      "token": "HYPE",
+      "evidence": "Snapshot 21 Nov 2026 symbol=HYPE, parent=parent#hyperliquid"
+    },
+    {
+      "name": "Frax Ether",
+      "tvl_usd": 76007622.2961961,
+      "category": "Liquid Staking",
+      "snapshot_symbol": "FRAX",
+      "parent": "parent#frax-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "FRAX",
+      "evidence": "Snapshot 21 Nov 2026 symbol=FRAX, parent=parent#frax-finance"
+    },
+    {
+      "name": "Kamino Liquidity",
+      "tvl_usd": 59536637.380415834,
+      "category": "Liquidity Manager",
+      "snapshot_symbol": "KMNO",
+      "parent": "parent#kamino-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "KMNO",
+      "evidence": "Snapshot 21 Nov 2026 symbol=KMNO, parent=parent#kamino-finance"
+    },
+    {
+      "name": "Jupiter Lend DEX",
+      "tvl_usd": 34457243.417757,
+      "category": "Dexs",
+      "snapshot_symbol": "JUP",
+      "parent": "parent#jupiter",
+      "verdict": "HAS_TOKEN",
+      "token": "JUP",
+      "evidence": "Snapshot 21 Nov 2026 symbol=JUP, parent=parent#jupiter"
+    },
+    {
+      "name": "Pendle Loop",
+      "tvl_usd": 30542028.04748088,
+      "category": "Leveraged Farming",
+      "snapshot_symbol": "PENDLE",
+      "parent": "parent#pendle",
+      "verdict": "HAS_TOKEN",
+      "token": "PENDLE",
+      "evidence": "Snapshot 21 Nov 2026 symbol=PENDLE, parent=parent#pendle"
+    },
+    {
+      "name": "Curve LlamaLend V2",
+      "tvl_usd": 28100798.924041998,
+      "category": "Lending",
+      "snapshot_symbol": "CRV",
+      "parent": "parent#curve-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "CRV",
+      "evidence": "Snapshot 21 Nov 2026 symbol=CRV, parent=parent#curve-finance"
+    },
+    {
+      "name": "marginfi Lending",
+      "tvl_usd": 22852516.712348115,
+      "category": "Lending",
+      "snapshot_symbol": "-",
+      "parent": "parent#marginfi",
+      "verdict": "NO_TOKEN",
+      "token": null,
+      "evidence": "Snapshot symbol \"-\" ; web check 22 Nov 2026: marginfi/Project 0 has no token, no TGE date (solanaguides checked 6 Oct 2026; solanacompass as of Nov 2026). Unverified MRGN token on Solflare (16 holders) is not official."
+    },
+    {
+      "name": "Frax",
+      "tvl_usd": 21221571.05740731,
+      "category": "Algo-Stables",
+      "snapshot_symbol": "FRAX",
+      "parent": "parent#frax-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "FRAX",
+      "evidence": "Snapshot 21 Nov 2026 symbol=FRAX, parent=parent#frax-finance"
+    },
+    {
+      "name": "Ethena Pay",
+      "tvl_usd": 18287021.99900728,
+      "category": "Crypto Card Issuer",
+      "snapshot_symbol": "-",
+      "parent": "parent#ethena",
+      "verdict": "HAS_TOKEN",
+      "token": "ENA (parent Ethena)",
+      "evidence": "Snapshot symbol \"-\" but parent=parent#ethena; ENA trading ~$0.097, mcap ~$1.3B, CoinGecko data 22 Nov 2026."
+    },
+    {
+      "name": "Fraxlend",
+      "tvl_usd": 15432866.360111186,
+      "category": "Lending",
+      "snapshot_symbol": "FRAX",
+      "parent": "parent#frax-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "FRAX",
+      "evidence": "Snapshot 21 Nov 2026 symbol=FRAX, parent=parent#frax-finance"
+    },
+    {
+      "name": "Balancer V2",
+      "tvl_usd": 12526753.725868294,
+      "category": "Dexs",
+      "snapshot_symbol": "BAL",
+      "parent": "parent#balancer",
+      "verdict": "HAS_TOKEN",
+      "token": "BAL",
+      "evidence": "Snapshot 21 Nov 2026 symbol=BAL, parent=parent#balancer"
+    },
+    {
+      "name": "Frax Swap",
+      "tvl_usd": 8744384.110188887,
+      "category": "Dexs",
+      "snapshot_symbol": "FRAX",
+      "parent": "parent#frax-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "FRAX",
+      "evidence": "Snapshot 21 Nov 2026 symbol=FRAX, parent=parent#frax-finance"
+    },
+    {
+      "name": "Balancer V3",
+      "tvl_usd": 6402560.879213825,
+      "category": "Dexs",
+      "snapshot_symbol": "BAL",
+      "parent": "parent#balancer",
+      "verdict": "HAS_TOKEN",
+      "token": "BAL",
+      "evidence": "Snapshot 21 Nov 2026 symbol=BAL, parent=parent#balancer"
+    },
+    {
+      "name": "marginfi LST",
+      "tvl_usd": 5955669.366632305,
+      "category": "Liquid Staking",
+      "snapshot_symbol": "-",
+      "parent": "parent#marginfi",
+      "verdict": "NO_TOKEN",
+      "token": null,
+      "evidence": "Snapshot symbol \"-\" ; web check 22 Nov 2026: marginfi/Project 0 has no token, no TGE date (solanaguides checked 6 Oct 2026; solanacompass as of Nov 2026). Unverified MRGN token on Solflare (16 holders) is not official."
+    },
+    {
+      "name": "Aave V1",
+      "tvl_usd": 5623425.148807422,
+      "category": "Lending",
+      "snapshot_symbol": "AAVE",
+      "parent": "parent#aave",
+      "verdict": "HAS_TOKEN",
+      "token": "AAVE",
+      "evidence": "Snapshot 21 Nov 2026 symbol=AAVE, parent=parent#aave"
+    }
+  ],
+  "counts": {
+    "manual_total": 38,
+    "has_token": 36,
+    "no_token": 2
+  },
+  "top25_extra_symbol_rows": [
+    {
+      "name": "ether.fi Stake",
+      "tvl_usd": 2996759008.0627904,
+      "snapshot_symbol": "ETHFI",
+      "parent": "parent#ether-fi"
+    },
+    {
+      "name": "SparkLend",
+      "tvl_usd": 2950490557.7467985,
+      "snapshot_symbol": "SPK",
+      "parent": "parent#spark"
+    },
+    {
+      "name": "JustLend sTRX",
+      "tvl_usd": 2948427057.693394,
+      "snapshot_symbol": "JST",
+      "parent": "parent#justlend"
+    },
+    {
+      "name": "JustLend V1",
+      "tvl_usd": 2852350685.4198446,
+      "snapshot_symbol": "JST",
+      "parent": "parent#justlend"
+    },
+    {
+      "name": "Sentora Curator",
+      "tvl_usd": 2565803579.954371,
+      "snapshot_symbol": "-",
+      "parent": "parent#sentora"
+    },
+    {
+      "name": "Steakhouse Financial",
+      "tvl_usd": 2556702320.0986905,
+      "snapshot_symbol": "-",
+      "parent": null
+    },
+    {
+      "name": "Sky Lending",
+      "tvl_usd": 2266273455.121419,
+      "snapshot_symbol": "SKY",
+      "parent": "parent#maker"
+    },
+    {
+      "name": "Spark Liquidity Layer",
+      "tvl_usd": 2074262600.3305871,
+      "snapshot_symbol": "SPK",
+      "parent": "parent#spark"
+    },
+    {
+      "name": "Maple",
+      "tvl_usd": 1907562294.0266256,
+      "snapshot_symbol": "SYRUP",
+      "parent": "parent#maple-finance"
+    },
+    {
+      "name": "JustCryptos",
+      "tvl_usd": 1740124742.84,
+      "snapshot_symbol": "JST",
+      "parent": null
+    },
+    {
+      "name": "CCIP",
+      "tvl_usd": 1686815062.8900757,
+      "snapshot_symbol": "-",
+      "parent": "parent#chainlink"
+    },
+    {
+      "name": "Gauntlet",
+      "tvl_usd": 1398403687.1079655,
+      "snapshot_symbol": "-",
+      "parent": null
+    },
+    {
+      "name": "Veda",
+      "tvl_usd": 1350542787.0588186,
+      "snapshot_symbol": "-",
+      "parent": null
+    },
+    {
+      "name": "Sanctum Validator LSTs",
+      "tvl_usd": 1207070037.8694413,
+      "snapshot_symbol": "SANC",
+      "parent": "parent#sanctum"
+    },
+    {
+      "name": "PancakeSwap AMM",
+      "tvl_usd": 1164251774.7348883,
+      "snapshot_symbol": "CAKE",
+      "parent": "parent#pancakeswap"
+    },
+    {
+      "name": "Spark Savings",
+      "tvl_usd": 971607879.2259504,
+      "snapshot_symbol": "SPK",
+      "parent": "parent#spark"
+    },
+    {
+      "name": "USDD",
+      "tvl_usd": 970854408.344679,
+      "snapshot_symbol": "-",
+      "parent": null
+    }
+  ],
+  "notes": [
+    "Frax rows: snapshot symbol is FRAX (the stablecoin itself). Either way a token is already issued, so all 7 Frax rows are HAS_TOKEN.",
+    "Sanctum Validator LSTs: snapshot symbol SANC. Which token SANC denotes vs the CLOUD governance token was not pinned down; verdict rests on the snapshot symbol being present, i.e. not a no-token row.",
+    "CCIP: snapshot symbol \"-\" but parent=parent#chainlink (LINK). Counted in the 6 symbol-missing top-25 rows needing a parent-level check, not in the 38.",
+    "marginfi rows stay in the radar: marginfi rebranded to Project 0 (Sep 2025), points carried 1:1, token slipped from 2025 to Q1 2026 to no date. Do not count the unverified MRGN token (Solflare, 16 holders) as a launch."
+  ]
+}

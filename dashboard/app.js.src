@@ -1,0 +1,174 @@
+/* Token Launch Radar dashboard — static, offline, no network, no CDN.
+   Board data is embedded inline by build_board.py (replaces __BOARD_JSON__). */
+const BOARD = __BOARD_JSON__;
+const BETA = BOARD.meta.model.beta_full; // [intercept, size, growth, age, breadth]
+
+const $ = (id) => document.getElementById(id);
+const fmtUSD = (n) => n == null ? "—" : "$" + Math.round(n).toLocaleString("en-US");
+const fmtM = (n) => n == null ? "—" : "$" + (n / 1e6).toFixed(1) + "M";
+const fmtPct = (n) => n == null ? "—" : (n > 0 ? "+" : "") + n.toFixed(1) + "%";
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function clipGrowth(pct) { return Math.max(-0.6, Math.min(1.0, pct / 100)); } // fraction, clipped to [-60%, +100%] — same as the v2 fit
+
+function sandboxImplied(row) {
+  const s = parseFloat($("s-size").value), g = parseFloat($("s-growth").value);
+  const b = parseFloat($("s-breadth").value), h = parseFloat($("s-haircut").value);
+  const logv = BETA[0]
+    + BETA[1] * s * Math.log10(row.tvl_usd)
+    + BETA[2] * g * clipGrowth(row.change_7d_pct)
+    + BETA[3] * Math.log10(row.age_years + 0.25) // maturity feature, same as the v2 fit
+    + BETA[4] * b * Math.log10(Math.max(1, row.n_chains));
+  return Math.pow(10, logv) * h;
+}
+
+const STATUS_LABEL = {
+  verified_tokenless: "Verified tokenless",
+  candidate_receipt_token: "Receipt token",
+  candidate_unverified: "Unverified",
+};
+
+function state() {
+  return {
+    q: $("q").value.trim().toLowerCase(),
+    cat: $("f-category").value,
+    status: $("f-status").value,
+    sort: $("f-sort").value,
+  };
+}
+
+function filteredRows() {
+  const st = state();
+  let rows = BOARD.rows.filter((r) => {
+    if (st.q && !r.name.toLowerCase().includes(st.q)) return false;
+    if (st.cat && r.category !== st.cat) return false;
+    if (st.status && r.token_status !== st.status) return false;
+    return true;
+  });
+  rows = rows.map((r) => ({ ...r, _sandbox: sandboxImplied(r) }));
+  const by = {
+    rank: (a, b) => a.rank - b.rank,
+    implied: (a, b) => b.implied_value_usd - a.implied_value_usd,
+    tvl: (a, b) => b.tvl_usd - a.tvl_usd,
+    change: (a, b) => b.change_7d_pct - a.change_7d_pct,
+    sandbox: (a, b) => b._sandbox - a._sandbox,
+  }[st.sort] || ((a, b) => a.rank - b.rank);
+  return rows.sort(by);
+}
+
+function render() {
+  const rows = filteredRows();
+  $("count-line").textContent = rows.length + " of " + BOARD.rows.length + " ranked rows shown.";
+  const body = $("board-body");
+  body.innerHTML = rows.map((r) => {
+    const flagged = r.flags.includes("fragile_growth") ? ' class="flagged"' : "";
+    return "<tr data-name=\"" + esc(r.name) + "\"" + flagged + ">"
+      + "<td>" + r.rank + "</td>"
+      + "<td><strong>" + esc(r.name) + "</strong>" + (r.flags.includes("fragile_growth") ? " &#9888;" : "") + "</td>"
+      + "<td>" + esc(r.category) + "</td>"
+      + "<td class=\"num\">" + fmtM(r.tvl_usd) + "</td>"
+      + "<td class=\"num\">" + fmtM(r.implied_value_usd) + "</td>"
+      + "<td class=\"num\">" + fmtM(r._sandbox) + "</td>"
+      + "<td class=\"num\">" + (r.implied_multiple * 100).toFixed(1) + "%</td>"
+      + "<td class=\"num\">" + fmtPct(r.change_7d_pct) + "</td>"
+      + "<td class=\"num\">" + r.n_chains + "</td>"
+      + "<td><span class=\"pill " + r.token_status + "\">" + STATUS_LABEL[r.token_status] + "</span></td>"
+      + "</tr>";
+  }).join("");
+  body.querySelectorAll("tr").forEach((tr) => tr.addEventListener("click", () => openDetail(tr.dataset.name)));
+}
+
+function openDetail(name) {
+  const r = BOARD.rows.find((x) => x.name === name);
+  if (!r) return;
+  const p = r.farm_plan;
+  const warn = [];
+  if (r.flags.includes("fragile_growth")) warn.push("<strong>Fragile rank:</strong> this rank rests on a single extreme change_7d value (+293%, clipped to +100%). Without it the value is ~$24M, not ~$47M.");
+  if (r.flags.includes("receipt_token")) warn.push("<strong>Receipt token:</strong> the protocol issues a traded receipt token (e.g. LsETH / tsTON / ONyc) and has no governance token of its own. The thesis is a future governance token.");
+  if (r.flags.includes("no_issuer")) warn.push("<strong>No issuer:</strong> this is a protocol/rail with no company behind it, so a token launch is structurally implausible.");
+  if (r.flags.includes("firm_not_protocol")) warn.push("<strong>Investment firm:</strong> not a protocol. Farm its curated vaults, not a token.");
+  const steps = p ? "<ol>" + p.steps.map((s) => "<li>" + esc(s) + "</li>").join("") + "</ol>" : "<p>No farm plan (excluded row).</p>";
+  $("drawer-body").innerHTML =
+    "<h2>" + esc(r.name) + "</h2>"
+    + "<p>" + esc(r.description || "") + "</p>"
+    + (warn.length ? "<p class=\"warn\">" + warn.join("<br><br>") + "</p>" : "")
+    + "<dl>"
+    + "<dt>Rank</dt><dd>#" + r.rank + " of " + BOARD.rows.length + "</dd>"
+    + "<dt>Category</dt><dd>" + esc(r.category) + "</dd>"
+    + "<dt>Chains</dt><dd>" + esc(r.chains.join(", ")) + "</dd>"
+    + "<dt>TVL</dt><dd>" + fmtUSD(r.tvl_usd) + " (21 Nov 2026)</dd>"
+    + "<dt>Implied value (v2)</dt><dd>" + fmtUSD(r.implied_value_usd) + " (" + (r.implied_multiple * 100).toFixed(1) + "% of TVL)</dd>"
+    + "<dt>Sandbox implied</dt><dd>" + fmtUSD(sandboxImplied(r)) + "</dd>"
+    + "<dt>7d change</dt><dd>" + fmtPct(r.change_7d_pct) + "</dd>"
+    + "<dt>Age</dt><dd>" + r.age_years.toFixed(2) + " yrs" + (r.age_imputed ? " (imputed median)" : "") + "</dd>"
+    + "<dt>Traded comps</dt><dd>" + r.traded_comps_in_category + " in category</dd>"
+    + "<dt>Revenue 30d</dt><dd>" + (r.revenue_30d_usd == null ? "not reported" : fmtUSD(r.revenue_30d_usd) + " (annualised " + fmtUSD(r.revenue_annual_usd) + "; implied/rev " + (r.implied_to_annual_revenue == null ? "—" : r.implied_to_annual_revenue + "×") + ")") + "</dd>"
+    + "<dt>Token status</dt><dd>" + STATUS_LABEL[r.token_status] + "</dd>"
+    + (r.verification_note ? "<dt>Verification</dt><dd>" + esc(r.verification_note) + (r.verification_source ? " <a href=\"" + esc(r.verification_source) + "\" target=\"_blank\" rel=\"noopener\">source</a>" : "") + "</dd>" : "")
+    + (r.url ? "<dt>Website</dt><dd><a href=\"" + esc(r.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(r.url) + "</a></dd>" : "")
+    + "</dl>"
+    + "<h3>Farm plan — <span class=\"pill " + (p ? p.verdict : "skip") + "\">" + (p ? p.verdict.toUpperCase() : "—") + "</span></h3>"
+    + (p ? "<p>" + esc(p.verdict_reason) + "</p>" + steps
+      + "<dl>"
+      + "<dt>Est. gas</dt><dd>" + fmtUSD(p.est_gas_usd) + "</dd>"
+      + "<dt>Test capital</dt><dd>" + fmtUSD(p.capital_usd) + "</dd>"
+      + "<dt>Opportunity cost</dt><dd>" + fmtUSD(p.opportunity_cost_usd) + " (5% p.a. × 6 mo)</dd>"
+      + "<dt>Break-even airdrop</dt><dd>" + fmtUSD(p.break_even_airdrop_usd) + "</dd>"
+      + "</dl><p class=\"note\">" + esc(p.assumptions) + "</p>" : "");
+  $("drawer").hidden = false;
+  history.replaceState(null, "", "#detail=" + encodeURIComponent(name));
+}
+
+function closeDetail() {
+  $("drawer").hidden = true;
+  history.replaceState(null, "", location.pathname + location.search);
+}
+
+function renderExcluded() {
+  $("excluded-body").innerHTML = BOARD.excluded.map((r) =>
+    "<tr><td><strong>" + esc(r.name) + "</strong></td><td>" + esc(r.category) + "</td>"
+    + "<td class=\"num\">" + fmtM(r.tvl_usd) + "</td><td>" + esc(r.token || "—") + "</td>"
+    + "<td>" + esc(r.verification_note || "") + (r.verification_source ? " <a href=\"" + esc(r.verification_source) + "\" target=\"_blank\" rel=\"noopener\">source</a>" : "") + "</td></tr>"
+  ).join("");
+}
+
+function renderMeta() {
+  const c = BOARD.census, m = BOARD.meta;
+  $("meta-line").textContent = "Snapshot " + m.snapshot_date + " · " + c.snapshot_tvl_ge_5m + " protocols with TVL ≥ $5M · model " + m.model.name + " (held-out median error 2.00×, n=18) · built " + m.build_date + " without the kit";
+  const steps = [
+    [c.snapshot_tvl_ge_5m, "TVL ≥ $5M (21 Nov snapshot)"],
+    [c.universe_rows, "draft universe rows"],
+    [c.has_token_filter, "already have a token"],
+    [c.candidates, "candidates left"],
+    [c.trap_flagged_candidates, "trap-flagged (removed)"],
+    [c.clean_candidates, "clean candidates"],
+    [c.ranked, "ranked on this board"],
+    [c.excluded_manual, "excluded after manual checks"],
+  ];
+  $("census-grid").innerHTML = steps.map(([n, label]) => "<div class=\"step\"><b>" + n + "</b><span>" + esc(label) + "</span></div>").join("");
+  const cats = [...new Set(BOARD.rows.map((r) => r.category))].sort();
+  $("f-category").innerHTML = "<option value=\"\">All categories</option>" + cats.map((c2) => "<option>" + esc(c2) + "</option>").join("");
+}
+
+function init() {
+  renderMeta();
+  renderExcluded();
+  ["q", "f-category", "f-status", "f-sort"].forEach((id) => $(id).addEventListener("input", render));
+  ["s-size", "s-growth", "s-breadth", "s-haircut"].forEach((id) => {
+    $(id).addEventListener("input", () => {
+      $("v-size").textContent = parseFloat($("s-size").value).toFixed(2);
+      $("v-growth").textContent = parseFloat($("s-growth").value).toFixed(2);
+      $("v-breadth").textContent = parseFloat($("s-breadth").value).toFixed(2);
+      $("v-haircut").textContent = parseFloat($("s-haircut").value).toFixed(2);
+      render();
+    });
+  });
+  $("drawer-close").addEventListener("click", closeDetail);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
+  // Deep links: #detail=<name> opens the drawer; #category=<cat> presets the filter.
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (hash.get("category")) { $("f-category").value = hash.get("category"); }
+  render();
+  if (hash.get("detail")) openDetail(hash.get("detail"));
+}
+init();

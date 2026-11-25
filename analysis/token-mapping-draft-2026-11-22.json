@@ -1,0 +1,204 @@
+{
+  "date": "2026-11-22",
+  "snapshot": "2026-11-21",
+  "tvl_ge_5m": 720,
+  "excluded": {
+    "CEX": 45,
+    "has_token_field": 143,
+    "wrapped_or_bridged_token": 10,
+    "canonical_bridge": 23
+  },
+  "kept_draft": 499,
+  "top_kept": [
+    {
+      "name": "LayerZero V2",
+      "category": "Bridge",
+      "tvl_usd": 17858783013.384804,
+      "change_7d": -0.14829414695162768
+    },
+    {
+      "name": "Aave V3",
+      "category": "Lending",
+      "tvl_usd": 14240644557.496956,
+      "change_7d": 0.16520377816506482
+    },
+    {
+      "name": "Morpho Blue",
+      "category": "Lending",
+      "tvl_usd": 8922151993.730444,
+      "change_7d": -13.117111353238926
+    },
+    {
+      "name": "ether.fi Stake",
+      "category": "Liquid Staking",
+      "tvl_usd": 2996759008.0627904,
+      "change_7d": -16.31146378238836
+    },
+    {
+      "name": "SparkLend",
+      "category": "Lending",
+      "tvl_usd": 2950490557.7467985,
+      "change_7d": -32.219276146011026
+    },
+    {
+      "name": "JustLend sTRX",
+      "category": "Liquid Staking",
+      "tvl_usd": 2948427057.693394,
+      "change_7d": -4.118409459222008
+    },
+    {
+      "name": "JustLend V1",
+      "category": "Lending",
+      "tvl_usd": 2852350685.4198446,
+      "change_7d": -10.26334612460657
+    },
+    {
+      "name": "Sentora Curator",
+      "category": "Risk Curators",
+      "tvl_usd": 2565803579.954371,
+      "change_7d": -6.731938977174352
+    },
+    {
+      "name": "Steakhouse Financial",
+      "category": "Risk Curators",
+      "tvl_usd": 2556702320.0986905,
+      "change_7d": -6.81223395302365
+    },
+    {
+      "name": "Sky Lending",
+      "category": "CDP",
+      "tvl_usd": 2266273455.121419,
+      "change_7d": -39.28422230715659
+    },
+    {
+      "name": "Spark Liquidity Layer",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 2074262600.3305871,
+      "change_7d": -27.005403605359035
+    },
+    {
+      "name": "Maple",
+      "category": "Lending",
+      "tvl_usd": 1907562294.0266256,
+      "change_7d": -13.435209990508213
+    },
+    {
+      "name": "JustCryptos",
+      "category": "Bridge",
+      "tvl_usd": 1740124742.84,
+      "change_7d": -17.172517981413435
+    },
+    {
+      "name": "CCIP",
+      "category": "Bridge",
+      "tvl_usd": 1686815062.8900757,
+      "change_7d": -6.257678555240517
+    },
+    {
+      "name": "Gauntlet",
+      "category": "Risk Curators",
+      "tvl_usd": 1398403687.1079655,
+      "change_7d": -10.946156839290836
+    },
+    {
+      "name": "Hyperliquid Earn",
+      "category": "Lending",
+      "tvl_usd": 1353890678.5717685,
+      "change_7d": -5.905594471409714
+    },
+    {
+      "name": "Veda",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 1350542787.0588186,
+      "change_7d": -12.886606409158546
+    },
+    {
+      "name": "Sanctum Validator LSTs",
+      "category": "Liquid Staking",
+      "tvl_usd": 1207070037.8694413,
+      "change_7d": -15.1740258511106
+    },
+    {
+      "name": "PancakeSwap AMM",
+      "category": "Dexs",
+      "tvl_usd": 1164251774.7348883,
+      "change_7d": -11.85810291808852
+    },
+    {
+      "name": "Uniswap V3",
+      "category": "Dexs",
+      "tvl_usd": 1156341384.744424,
+      "change_7d": -16.034785351019593
+    },
+    {
+      "name": "Kamino Lend",
+      "category": "Lending",
+      "tvl_usd": 1111159746.9865947,
+      "change_7d": -3.5438326829254265
+    },
+    {
+      "name": "Uniswap V4",
+      "category": "Dexs",
+      "tvl_usd": 983682048.6770595,
+      "change_7d": -6.555738274062847
+    },
+    {
+      "name": "Spark Savings",
+      "category": "Yield",
+      "tvl_usd": 971607879.2259504,
+      "change_7d": -20.223923543420412
+    },
+    {
+      "name": "USDD",
+      "category": "CDP",
+      "tvl_usd": 970854408.344679,
+      "change_7d": -6.90971127206987
+    },
+    {
+      "name": "Curve DEX",
+      "category": "Dexs",
+      "tvl_usd": 967149674.0139107,
+      "change_7d": -6.290379431728482
+    }
+  ],
+  "manual_review_names": [
+    "LayerZero V2",
+    "Aave V3",
+    "Morpho Blue",
+    "Hyperliquid Earn",
+    "Uniswap V3",
+    "Kamino Lend",
+    "Uniswap V4",
+    "Curve DEX",
+    "Pendle V2",
+    "Jupiter Lend",
+    "Aave V4",
+    "Raydium AMM",
+    "Uniswap V2",
+    "Jupiter Perpetual Exchange",
+    "Jupiter Staked SOL",
+    "Ethena USDtb",
+    "Orca DEX",
+    "Aave Horizon RWA",
+    "Morpho Midnight",
+    "Drift Staked SOL",
+    "Hyperliquid HLP",
+    "Frax USD",
+    "Curve LlamaLend",
+    "Hyperliquid Spot Orderbook",
+    "Frax Ether",
+    "Kamino Liquidity",
+    "Jupiter Lend DEX",
+    "Pendle Loop",
+    "Curve LlamaLend V2",
+    "marginfi Lending",
+    "Frax",
+    "Ethena Pay",
+    "Fraxlend",
+    "Balancer V2",
+    "Frax Swap",
+    "Balancer V3",
+    "marginfi LST",
+    "Aave V1"
+  ]
+}
