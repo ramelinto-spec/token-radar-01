@@ -1,0 +1,6933 @@
+{
+  "date": "2026-12-11",
+  "snapshot": "2026-12-10",
+  "method": "symbol + parent-sibling-symbol over snapshot data/protocols-2026-12-10.json (9,222 protocols); no kit extraction; same method as 22 Nov 2026 run",
+  "replication": {
+    "tvl_ge_5m": 682,
+    "excluded": {
+      "cex": 41,
+      "has_token_field": 136,
+      "canonical_bridge": 23,
+      "wrapped_or_bridged_name": 2
+    },
+    "kept_replicated": 480,
+    "kept_draft_claimed": 499,
+    "difference": -19,
+    "note": "The 22 Nov draft's kept_draft (499) refers to the 21 Nov snapshot; this run re-derives the universe from the 10 Dec snapshot, so the difference is expected to move with the snapshot, not a method change."
+  },
+  "counts": {
+    "HAS_TOKEN": 237,
+    "CANDIDATE": 243
+  },
+  "tvl_usd_by_verdict": {
+    "HAS_TOKEN": 104008744537.84064,
+    "CANDIDATE": 44087831989.351585
+  },
+  "candidates_total": 243,
+  "candidates_with_trap_flags": 21,
+  "candidates_clean_of_trap_flags": 222,
+  "ambiguous_parent_total": 0,
+  "validation_vs_verified_38": {
+    "reproduced": 36,
+    "mismatched": [
+      [
+        "Balancer V3",
+        "not in replicated draft universe"
+      ],
+      [
+        "marginfi LST",
+        "not in replicated draft universe"
+      ]
+    ],
+    "note": "Substance check only: verified token strings like 'ENA (parent Ethena)' are compared by their first token. The 38 verdicts are from 22 Nov 2026; a mismatch here means the row's token status changed since then, not a method failure."
+  },
+  "newly_tokenized_since_2026_11_21": [
+    {
+      "name": "Saturn",
+      "symbol": "STRN",
+      "mcap": 14272135.523361953,
+      "gecko_id": "saturn",
+      "tvl_usd": 106346408.05683519
+    },
+    {
+      "name": "Doppler Finance",
+      "symbol": "XDP",
+      "mcap": 12812180.922945308,
+      "gecko_id": "doppler-finance",
+      "tvl_usd": 72279601.39718813
+    }
+  ],
+  "top_candidates": [
+    {
+      "name": "Binance staked ETH",
+      "category": "Liquid Staking",
+      "tvl_usd": 5693758382.710802,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "WBTC",
+      "category": "Bridge",
+      "tvl_usd": 5574212043.16112,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "name_is_known_token_or_stablecoin"
+      ]
+    },
+    {
+      "name": "USDT0",
+      "category": "Bridge",
+      "tvl_usd": 3449591143.3835287,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "name_is_known_token_or_stablecoin"
+      ]
+    },
+    {
+      "name": "Binance Bitcoin",
+      "category": "Bridge",
+      "tvl_usd": 3240547902.8192024,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bitcoin_wrapped"
+      ]
+    },
+    {
+      "name": "Coinbase Bridge",
+      "category": "Bridge",
+      "tvl_usd": 3205516651.037289,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bridge_of_other_chain"
+      ]
+    },
+    {
+      "name": "Sentora Curator",
+      "category": "Risk Curators",
+      "tvl_usd": 2548007873.2500024,
+      "symbol": "-",
+      "parent": "parent#sentora",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Steakhouse Financial",
+      "category": "Risk Curators",
+      "tvl_usd": 2174822172.862293,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Veda",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 1252290242.5925786,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Gauntlet",
+      "category": "Risk Curators",
+      "tvl_usd": 1208967612.4760675,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "USDD",
+      "category": "CDP",
+      "tvl_usd": 950982844.5058914,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "name_is_known_token_or_stablecoin"
+      ]
+    },
+    {
+      "name": "Unit",
+      "category": "Bridge",
+      "tvl_usd": 850039577.2554224,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Kraken Bitcoin",
+      "category": "Bridge",
+      "tvl_usd": 588376629.7838329,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bitcoin_wrapped"
+      ]
+    },
+    {
+      "name": "Upshift",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 550689470.0358903,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Tydro",
+      "category": "Lending",
+      "tvl_usd": 539275043.6971048,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Binance Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 526910585.48557395,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Nonce Capital",
+      "category": "Risk Curators",
+      "tvl_usd": 432725575.5909442,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "RocketSwap Anubis V2",
+      "category": "Dexs",
+      "tvl_usd": 432085750.1680111,
+      "symbol": "-",
+      "parent": "parent#rocketswap-anubis",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Defi Saver Asset Management",
+      "category": "CDP Manager",
+      "tvl_usd": 412911516.93297046,
+      "symbol": "-",
+      "parent": "parent#defi-saver",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Liquid Collective",
+      "category": "Liquid Staking",
+      "tvl_usd": 405763399.0006866,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Function FBTC",
+      "category": "Bridge",
+      "tvl_usd": 303693194.12634397,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Polymarket International",
+      "category": "Prediction Market",
+      "tvl_usd": 297938655.2429747,
+      "symbol": "-",
+      "parent": "parent#polymarket",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Galaxy Curation",
+      "category": "Risk Curators",
+      "tvl_usd": 286185424.0590278,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Bittensor dTAO",
+      "category": "Dexs",
+      "tvl_usd": 247639705.0637361,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "CIAN Yield Layer",
+      "category": "Yield Aggregator",
+      "tvl_usd": 246604317.999471,
+      "symbol": "-",
+      "parent": "parent#cian-protocol",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Nexus BTC",
+      "category": "Bridge",
+      "tvl_usd": 239435722.81005642,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    }
+  ],
+  "ambiguous_parent_rows": [],
+  "trap_flagged_candidates": [
+    {
+      "name": "Binance staked ETH",
+      "category": "Liquid Staking",
+      "tvl_usd": 5693758382.710802,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "WBTC",
+      "category": "Bridge",
+      "tvl_usd": 5574212043.16112,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "name_is_known_token_or_stablecoin"
+      ]
+    },
+    {
+      "name": "USDT0",
+      "category": "Bridge",
+      "tvl_usd": 3449591143.3835287,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "name_is_known_token_or_stablecoin"
+      ]
+    },
+    {
+      "name": "Binance Bitcoin",
+      "category": "Bridge",
+      "tvl_usd": 3240547902.8192024,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bitcoin_wrapped"
+      ]
+    },
+    {
+      "name": "Coinbase Bridge",
+      "category": "Bridge",
+      "tvl_usd": 3205516651.037289,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bridge_of_other_chain"
+      ]
+    },
+    {
+      "name": "USDD",
+      "category": "CDP",
+      "tvl_usd": 950982844.5058914,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "name_is_known_token_or_stablecoin"
+      ]
+    },
+    {
+      "name": "Kraken Bitcoin",
+      "category": "Bridge",
+      "tvl_usd": 588376629.7838329,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bitcoin_wrapped"
+      ]
+    },
+    {
+      "name": "Binance Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 526910585.48557395,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Circle Bitcoin",
+      "category": "Bridge",
+      "tvl_usd": 176470550.28290778,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bitcoin_wrapped"
+      ]
+    },
+    {
+      "name": "DFDV Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 128436272.56235015,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Bybit Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 56747199.13881319,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "TxFlow Bridge",
+      "category": "Bridge",
+      "tvl_usd": 46729759.477927,
+      "symbol": "-",
+      "parent": "parent#txflow",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bridge_of_other_chain"
+      ]
+    },
+    {
+      "name": "JagPool Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 45528839.2934,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Helius Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 31474667.390757896,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Pacifica Bridge",
+      "category": "Bridge",
+      "tvl_usd": 20254057.35244421,
+      "symbol": "-",
+      "parent": "parent#pacifica",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bridge_of_other_chain"
+      ]
+    },
+    {
+      "name": "Definity Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 18955880.413102645,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Japan Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 15010659.231925203,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Raiku Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 10764182.964974562,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Morph Bridge",
+      "category": "Bridge",
+      "tvl_usd": 10003466.922178164,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bridge_of_other_chain"
+      ]
+    },
+    {
+      "name": "Hubra Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 8761822.598651055,
+      "symbol": "-",
+      "parent": "parent#hubra",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Echo Bridge",
+      "category": "Bridge",
+      "tvl_usd": 6174718.0503617795,
+      "symbol": "-",
+      "parent": "parent#echo-protocol",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bridge_of_other_chain"
+      ]
+    }
+  ],
+  "all_rows": [
+    {
+      "name": "Lido Liquid Staking",
+      "category": "Liquid Staking",
+      "tvl_usd": 14190463311.628542,
+      "symbol": "LDO",
+      "parent": "parent#lido",
+      "verdict": "HAS_TOKEN",
+      "token": "LDO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "LDO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Aave V3",
+      "category": "Lending",
+      "tvl_usd": 12550856642.442953,
+      "symbol": "AAVE",
+      "parent": "parent#aave",
+      "verdict": "HAS_TOKEN",
+      "token": "AAVE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "AAVE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Morpho Blue",
+      "category": "Lending",
+      "tvl_usd": 8282346787.731285,
+      "symbol": "MORPHO",
+      "parent": "parent#morpho",
+      "verdict": "HAS_TOKEN",
+      "token": "MORPHO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "MORPHO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "LayerZero V2",
+      "category": "Bridge",
+      "tvl_usd": 6870632193.904316,
+      "symbol": "ZRO",
+      "parent": "parent#layerzero",
+      "verdict": "HAS_TOKEN",
+      "token": "ZRO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ZRO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Binance staked ETH",
+      "category": "Liquid Staking",
+      "tvl_usd": 5693758382.710802,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "WBTC",
+      "category": "Bridge",
+      "tvl_usd": 5574212043.16112,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "name_is_known_token_or_stablecoin"
+      ]
+    },
+    {
+      "name": "Hyperliquid Bridge",
+      "category": "Bridge",
+      "tvl_usd": 5474768477.068042,
+      "symbol": "HYPE",
+      "parent": "parent#hyperliquid",
+      "verdict": "HAS_TOKEN",
+      "token": "HYPE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "HYPE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Ethena USDe",
+      "category": "Basis Trading",
+      "tvl_usd": 4606870280.608639,
+      "symbol": "ENA",
+      "parent": "parent#ethena",
+      "verdict": "HAS_TOKEN",
+      "token": "ENA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ENA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Sky Lending",
+      "category": "CDP",
+      "tvl_usd": 3826378694.1204295,
+      "symbol": "SKY",
+      "parent": "parent#maker",
+      "verdict": "HAS_TOKEN",
+      "token": "SKY",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SKY"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "USDT0",
+      "category": "Bridge",
+      "tvl_usd": 3449591143.3835287,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "name_is_known_token_or_stablecoin"
+      ]
+    },
+    {
+      "name": "Binance Bitcoin",
+      "category": "Bridge",
+      "tvl_usd": 3240547902.8192024,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bitcoin_wrapped"
+      ]
+    },
+    {
+      "name": "Coinbase Bridge",
+      "category": "Bridge",
+      "tvl_usd": 3205516651.037289,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bridge_of_other_chain"
+      ]
+    },
+    {
+      "name": "ether.fi Stake",
+      "category": "Liquid Staking",
+      "tvl_usd": 2838186451.5973606,
+      "symbol": "ETHFI",
+      "parent": "parent#ether-fi",
+      "verdict": "HAS_TOKEN",
+      "token": "ETHFI",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ETHFI"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "SparkLend",
+      "category": "Lending",
+      "tvl_usd": 2721685500.7387958,
+      "symbol": "SPK",
+      "parent": "parent#spark",
+      "verdict": "HAS_TOKEN",
+      "token": "SPK",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SPK"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "JustLend sTRX",
+      "category": "Liquid Staking",
+      "tvl_usd": 2668117880.249061,
+      "symbol": "JST",
+      "parent": "parent#justlend",
+      "verdict": "HAS_TOKEN",
+      "token": "JST",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "JST"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Sentora Curator",
+      "category": "Risk Curators",
+      "tvl_usd": 2548007873.2500024,
+      "symbol": "-",
+      "parent": "parent#sentora",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "JustLend V1",
+      "category": "Lending",
+      "tvl_usd": 2485054782.641832,
+      "symbol": "JST",
+      "parent": "parent#justlend",
+      "verdict": "HAS_TOKEN",
+      "token": "JST",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "JST"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Steakhouse Financial",
+      "category": "Risk Curators",
+      "tvl_usd": 2174822172.862293,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Maple",
+      "category": "Lending",
+      "tvl_usd": 1826446674.3217654,
+      "symbol": "SYRUP",
+      "parent": "parent#maple-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "SYRUP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SYRUP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "CCIP",
+      "category": "Bridge",
+      "tvl_usd": 1574276030.292189,
+      "symbol": "-",
+      "parent": "parent#chainlink",
+      "verdict": "HAS_TOKEN",
+      "token": "LINK",
+      "method": "parent_sibling_symbol",
+      "parent_sibling_symbols": [
+        "LINK"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "JustCryptos",
+      "category": "Bridge",
+      "tvl_usd": 1543074565.96,
+      "symbol": "JST",
+      "parent": null,
+      "verdict": "HAS_TOKEN",
+      "token": "JST",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Spark Liquidity Layer",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 1431040066.7577333,
+      "symbol": "SPK",
+      "parent": "parent#spark",
+      "verdict": "HAS_TOKEN",
+      "token": "SPK",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SPK"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Hyperliquid Earn",
+      "category": "Lending",
+      "tvl_usd": 1410870362.689961,
+      "symbol": "HYPE",
+      "parent": "parent#hyperliquid",
+      "verdict": "HAS_TOKEN",
+      "token": "HYPE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "HYPE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Spark Savings",
+      "category": "Yield",
+      "tvl_usd": 1266635204.534879,
+      "symbol": "SPK",
+      "parent": "parent#spark",
+      "verdict": "HAS_TOKEN",
+      "token": "SPK",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SPK"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Veda",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 1252290242.5925786,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Gauntlet",
+      "category": "Risk Curators",
+      "tvl_usd": 1208967612.4760675,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Uniswap V3",
+      "category": "Dexs",
+      "tvl_usd": 1081998229.3763108,
+      "symbol": "UNI",
+      "parent": "parent#uniswap",
+      "verdict": "HAS_TOKEN",
+      "token": "UNI",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "UNI"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "PancakeSwap AMM",
+      "category": "Dexs",
+      "tvl_usd": 1027836276.3720185,
+      "symbol": "CAKE",
+      "parent": "parent#pancakeswap",
+      "verdict": "HAS_TOKEN",
+      "token": "CAKE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "CAKE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Compound V3",
+      "category": "Lending",
+      "tvl_usd": 968917986.2427604,
+      "symbol": "COMP",
+      "parent": "parent#compound-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "COMP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "COMP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "USDD",
+      "category": "CDP",
+      "tvl_usd": 950982844.5058914,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "name_is_known_token_or_stablecoin"
+      ]
+    },
+    {
+      "name": "Uniswap V4",
+      "category": "Dexs",
+      "tvl_usd": 934805545.8885949,
+      "symbol": "UNI",
+      "parent": "parent#uniswap",
+      "verdict": "HAS_TOKEN",
+      "token": "UNI",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "UNI"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Kamino Lend",
+      "category": "Lending",
+      "tvl_usd": 925052970.4378107,
+      "symbol": "KMNO",
+      "parent": "parent#kamino-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "KMNO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "KMNO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Aave V4",
+      "category": "Lending",
+      "tvl_usd": 899403445.2842398,
+      "symbol": "AAVE",
+      "parent": "parent#aave",
+      "verdict": "HAS_TOKEN",
+      "token": "AAVE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "AAVE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Jupiter Lend",
+      "category": "Lending",
+      "tvl_usd": 888548092.1029326,
+      "symbol": "JUP",
+      "parent": "parent#jupiter",
+      "verdict": "HAS_TOKEN",
+      "token": "JUP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "JUP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Curve DEX",
+      "category": "Dexs",
+      "tvl_usd": 881149192.2146995,
+      "symbol": "CRV",
+      "parent": "parent#curve-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "CRV",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "CRV"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Unit",
+      "category": "Bridge",
+      "tvl_usd": 850039577.2554224,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Sanctum Validator LSTs",
+      "category": "Liquid Staking",
+      "tvl_usd": 766462430.0712124,
+      "symbol": "SANC",
+      "parent": "parent#sanctum",
+      "verdict": "HAS_TOKEN",
+      "token": "SANC",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SANC"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Venus Core Pool",
+      "category": "Lending",
+      "tvl_usd": 743606024.8289768,
+      "symbol": "XVS",
+      "parent": "parent#venus-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "XVS",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "XVS"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Raydium AMM",
+      "category": "Dexs",
+      "tvl_usd": 664328601.3902282,
+      "symbol": "RAY",
+      "parent": "parent#raydium",
+      "verdict": "HAS_TOKEN",
+      "token": "RAY",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "RAY"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Lista Lending",
+      "category": "Lending",
+      "tvl_usd": 635944031.2680405,
+      "symbol": "LISTA",
+      "parent": "parent#lista-dao",
+      "verdict": "HAS_TOKEN",
+      "token": "LISTA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "LISTA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Jito Liquid Staking",
+      "category": "Liquid Staking",
+      "tvl_usd": 591438352.8458364,
+      "symbol": "JTO",
+      "parent": "parent#jito",
+      "verdict": "HAS_TOKEN",
+      "token": "JTO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "JTO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Kraken Bitcoin",
+      "category": "Bridge",
+      "tvl_usd": 588376629.7838329,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bitcoin_wrapped"
+      ]
+    },
+    {
+      "name": "Pendle V2",
+      "category": "Yield",
+      "tvl_usd": 586955300.4578086,
+      "symbol": "PENDLE",
+      "parent": "parent#pendle",
+      "verdict": "HAS_TOKEN",
+      "token": "PENDLE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "PENDLE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Uniswap V2",
+      "category": "Dexs",
+      "tvl_usd": 580250856.3125393,
+      "symbol": "UNI",
+      "parent": "parent#uniswap",
+      "verdict": "HAS_TOKEN",
+      "token": "UNI",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "UNI"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Upshift",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 550689470.0358903,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "PancakeSwap AMM V3",
+      "category": "Dexs",
+      "tvl_usd": 545951520.146324,
+      "symbol": "CAKE",
+      "parent": "parent#pancakeswap",
+      "verdict": "HAS_TOKEN",
+      "token": "CAKE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "CAKE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "StakeWise V3",
+      "category": "Liquid Staking",
+      "tvl_usd": 539458961.5822489,
+      "symbol": "SWISE",
+      "parent": "parent#stakewise",
+      "verdict": "HAS_TOKEN",
+      "token": "SWISE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SWISE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Tydro",
+      "category": "Lending",
+      "tvl_usd": 539275043.6971048,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Kinetiq kHYPE",
+      "category": "Liquid Staking",
+      "tvl_usd": 538345359.1311096,
+      "symbol": "KNTQ",
+      "parent": "parent#kinetiq",
+      "verdict": "HAS_TOKEN",
+      "token": "KNTQ",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "KNTQ"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Fluid Lending",
+      "category": "Lending",
+      "tvl_usd": 532179921.0501288,
+      "symbol": "FLUID",
+      "parent": "parent#fluid",
+      "verdict": "HAS_TOKEN",
+      "token": "FLUID",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "FLUID"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Binance Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 526910585.48557395,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Jupiter Perpetual Exchange",
+      "category": "Derivatives",
+      "tvl_usd": 514985163.8599524,
+      "symbol": "JUP",
+      "parent": "parent#jupiter",
+      "verdict": "HAS_TOKEN",
+      "token": "JUP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "JUP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Lighter Bridge",
+      "category": "Bridge",
+      "tvl_usd": 482310432.9898914,
+      "symbol": "LIT",
+      "parent": "parent#lighter",
+      "verdict": "HAS_TOKEN",
+      "token": "LIT",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "LIT"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Aster Bridge",
+      "category": "Bridge",
+      "tvl_usd": 461436290.7585426,
+      "symbol": "-",
+      "parent": "parent#astherus",
+      "verdict": "HAS_TOKEN",
+      "token": "ASTER",
+      "method": "parent_sibling_symbol",
+      "parent_sibling_symbols": [
+        "ASTER"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Kelp",
+      "category": "Liquid Restaking",
+      "tvl_usd": 456411152.4937711,
+      "symbol": "KERNEL",
+      "parent": "parent#kelp-dao",
+      "verdict": "HAS_TOKEN",
+      "token": "KERNEL",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "KERNEL"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Lista Liquid Staking",
+      "category": "Liquid Staking",
+      "tvl_usd": 437562291.10589993,
+      "symbol": "LISTA",
+      "parent": "parent#lista-dao",
+      "verdict": "HAS_TOKEN",
+      "token": "LISTA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "LISTA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Nonce Capital",
+      "category": "Risk Curators",
+      "tvl_usd": 432725575.5909442,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "RocketSwap Anubis V2",
+      "category": "Dexs",
+      "tvl_usd": 432085750.1680111,
+      "symbol": "-",
+      "parent": "parent#rocketswap-anubis",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Defi Saver Asset Management",
+      "category": "CDP Manager",
+      "tvl_usd": 412911516.93297046,
+      "symbol": "-",
+      "parent": "parent#defi-saver",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Liquid Collective",
+      "category": "Liquid Staking",
+      "tvl_usd": 405763399.0006866,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Ethena USDtb",
+      "category": "RWA",
+      "tvl_usd": 320179853.67371047,
+      "symbol": "ENA",
+      "parent": "parent#ethena",
+      "verdict": "HAS_TOKEN",
+      "token": "ENA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ENA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Function FBTC",
+      "category": "Bridge",
+      "tvl_usd": 303693194.12634397,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Polymarket International",
+      "category": "Prediction Market",
+      "tvl_usd": 297938655.2429747,
+      "symbol": "-",
+      "parent": "parent#polymarket",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "EtherFi Borrowing Market",
+      "category": "Lending",
+      "tvl_usd": 296641348.1860547,
+      "symbol": "ETHFI",
+      "parent": "parent#ether-fi",
+      "verdict": "HAS_TOKEN",
+      "token": "ETHFI",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ETHFI"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Lorenzo enzoBTC",
+      "category": "Bridge",
+      "tvl_usd": 294291198.3091602,
+      "symbol": "BANK",
+      "parent": "parent#lorenzo-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "BANK",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "BANK"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "M0",
+      "category": "Stablecoin Issuer",
+      "tvl_usd": 288776246.8346158,
+      "symbol": "POWER",
+      "parent": null,
+      "verdict": "HAS_TOKEN",
+      "token": "POWER",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Galaxy Curation",
+      "category": "Risk Curators",
+      "tvl_usd": 286185424.0590278,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Jupiter Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 282064793.650909,
+      "symbol": "JUP",
+      "parent": "parent#jupiter",
+      "verdict": "HAS_TOKEN",
+      "token": "JUP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "JUP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "SolvBTC",
+      "category": "Bridge",
+      "tvl_usd": 277163653.49318963,
+      "symbol": "SOLV",
+      "parent": "parent#solv-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "SOLV",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SOLV"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Aave Horizon RWA",
+      "category": "Lending",
+      "tvl_usd": 249373322.33867586,
+      "symbol": "AAVE",
+      "parent": "parent#aave",
+      "verdict": "HAS_TOKEN",
+      "token": "AAVE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "AAVE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Bittensor dTAO",
+      "category": "Dexs",
+      "tvl_usd": 247639705.0637361,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "CIAN Yield Layer",
+      "category": "Yield Aggregator",
+      "tvl_usd": 246604317.999471,
+      "symbol": "-",
+      "parent": "parent#cian-protocol",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Nexus BTC",
+      "category": "Bridge",
+      "tvl_usd": 239435722.81005642,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "ether.fi Liquid",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 235783441.74702916,
+      "symbol": "ETHFI",
+      "parent": "parent#ether-fi",
+      "verdict": "HAS_TOKEN",
+      "token": "ETHFI",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ETHFI"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Lombard LBTC",
+      "category": "Restaked BTC",
+      "tvl_usd": 234011028.54708952,
+      "symbol": "BARD",
+      "parent": "parent#lombard-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "BARD",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "BARD"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "SUNSwap V2",
+      "category": "Dexs",
+      "tvl_usd": 225122605.05980527,
+      "symbol": "SUN",
+      "parent": "parent#sun",
+      "verdict": "HAS_TOKEN",
+      "token": "SUN",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SUN"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "EtherFi Cash Liquid",
+      "category": "Crypto Card Issuer",
+      "tvl_usd": 221674583.6649204,
+      "symbol": "ETHFI",
+      "parent": "parent#ether-fi",
+      "verdict": "HAS_TOKEN",
+      "token": "ETHFI",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ETHFI"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "HyperLend Pooled",
+      "category": "Lending",
+      "tvl_usd": 218568622.4247195,
+      "symbol": "HPL",
+      "parent": "parent#hyperlend",
+      "verdict": "HAS_TOKEN",
+      "token": "HPL",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "HPL"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "PumpSwap",
+      "category": "Dexs",
+      "tvl_usd": 207189001.3257878,
+      "symbol": "PUMP",
+      "parent": "parent#pump",
+      "verdict": "HAS_TOKEN",
+      "token": "PUMP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "PUMP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "RockawayX",
+      "category": "Risk Curators",
+      "tvl_usd": 204198169.84802568,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Morpho Midnight",
+      "category": "Lending",
+      "tvl_usd": 200655116.35337612,
+      "symbol": "MORPHO",
+      "parent": "parent#morpho",
+      "verdict": "HAS_TOKEN",
+      "token": "MORPHO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "MORPHO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Orca DEX",
+      "category": "Dexs",
+      "tvl_usd": 198961883.54283142,
+      "symbol": "ORCA",
+      "parent": "parent#orca",
+      "verdict": "HAS_TOKEN",
+      "token": "ORCA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ORCA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "R25",
+      "category": "RWA",
+      "tvl_usd": 196564080.80407527,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "BitFi Basis",
+      "category": "Basis Trading",
+      "tvl_usd": 182745913.3700024,
+      "symbol": "-",
+      "parent": "parent#bitfi",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Circle Bitcoin",
+      "category": "Bridge",
+      "tvl_usd": 176470550.28290778,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bitcoin_wrapped"
+      ]
+    },
+    {
+      "name": "Symbiotic",
+      "category": "Collateral Markets",
+      "tvl_usd": 175064009.02276707,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Cooler Loans",
+      "category": "Lending",
+      "tvl_usd": 173631017.94128385,
+      "symbol": "OHM",
+      "parent": null,
+      "verdict": "HAS_TOKEN",
+      "token": "OHM",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Euler V2",
+      "category": "Lending",
+      "tvl_usd": 168808625.10022703,
+      "symbol": "EUL",
+      "parent": "parent#euler",
+      "verdict": "HAS_TOKEN",
+      "token": "EUL",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "EUL"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "GTBTC",
+      "category": "Restaked BTC",
+      "tvl_usd": 164292572.27861074,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Mellow Core",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 163560151.881273,
+      "symbol": "-",
+      "parent": "parent#mellow-protocol",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Avalon Superearn",
+      "category": "Yield",
+      "tvl_usd": 163251314.17626688,
+      "symbol": "AVL",
+      "parent": "parent#avalon-labs",
+      "verdict": "HAS_TOKEN",
+      "token": "AVL",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "AVL"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Fluid DEX",
+      "category": "Dexs",
+      "tvl_usd": 159523426.12950104,
+      "symbol": "FLUID",
+      "parent": "parent#fluid",
+      "verdict": "HAS_TOKEN",
+      "token": "FLUID",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "FLUID"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "NEAR Intents",
+      "category": "Bridge",
+      "tvl_usd": 155908352.5377405,
+      "symbol": "NEAR",
+      "parent": "parent#near-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "NEAR",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "NEAR"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "RealT Tokens",
+      "category": "RWA",
+      "tvl_usd": 155076578.72306502,
+      "symbol": "REG",
+      "parent": "parent#realt",
+      "verdict": "HAS_TOKEN",
+      "token": "REG",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "REG"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Derive V3 Options",
+      "category": "Options",
+      "tvl_usd": 151474688.72791377,
+      "symbol": "DRV",
+      "parent": "parent#lyra",
+      "verdict": "HAS_TOKEN",
+      "token": "DRV",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "DRV"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Marinade Native",
+      "category": "Staking Pool",
+      "tvl_usd": 148209293.36292657,
+      "symbol": "MNDE",
+      "parent": "parent#marinade-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "MNDE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "MNDE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Lagoon",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 147256128.6839593,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "SunSwap V4",
+      "category": "Dexs",
+      "tvl_usd": 146910333.89786708,
+      "symbol": "SUN",
+      "parent": "parent#sun",
+      "verdict": "HAS_TOKEN",
+      "token": "SUN",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SUN"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Hyperliquid Spot Orderbook",
+      "category": "Dexs",
+      "tvl_usd": 145111090.82147133,
+      "symbol": "HYPE",
+      "parent": "parent#hyperliquid",
+      "verdict": "HAS_TOKEN",
+      "token": "HYPE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "HYPE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "tBTC",
+      "category": "Decentralized BTC",
+      "tvl_usd": 143005980.50739783,
+      "symbol": "T",
+      "parent": "parent#threshold-network",
+      "verdict": "HAS_TOKEN",
+      "token": "T",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "T"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "GMX EVM",
+      "category": "Derivatives",
+      "tvl_usd": 142837005.47851318,
+      "symbol": "GMX",
+      "parent": "parent#gmx",
+      "verdict": "HAS_TOKEN",
+      "token": "GMX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "GMX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Lightning Network",
+      "category": "Payments",
+      "tvl_usd": 142686053.4213222,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Hyperithm",
+      "category": "Risk Curators",
+      "tvl_usd": 142365752.61848772,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Aera V3",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 140647500.84030998,
+      "symbol": "-",
+      "parent": "parent#aera",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Hyperliquid HLP",
+      "category": "Derivatives",
+      "tvl_usd": 139665113.24236968,
+      "symbol": "HYPE",
+      "parent": "parent#hyperliquid",
+      "verdict": "HAS_TOKEN",
+      "token": "HYPE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "HYPE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Hive Protocol",
+      "category": "Chain",
+      "tvl_usd": 138418181.2728193,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Benqi Staked Avax",
+      "category": "Liquid Staking",
+      "tvl_usd": 131548542.72689746,
+      "symbol": "QI",
+      "parent": "parent#benqi",
+      "verdict": "HAS_TOKEN",
+      "token": "QI",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "QI"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Figure Markets Exchange",
+      "category": "OTC Marketplace",
+      "tvl_usd": 130156071.23317054,
+      "symbol": "-",
+      "parent": "parent#figure-markets",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Fluid Lite",
+      "category": "Yield Aggregator",
+      "tvl_usd": 129708319.31185122,
+      "symbol": "FLUID",
+      "parent": "parent#fluid",
+      "verdict": "HAS_TOKEN",
+      "token": "FLUID",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "FLUID"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Marinade Liquid Staking",
+      "category": "Liquid Staking",
+      "tvl_usd": 129218145.07383958,
+      "symbol": "MNDE",
+      "parent": "parent#marinade-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "MNDE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "MNDE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "stHYPE",
+      "category": "Liquid Staking",
+      "tvl_usd": 128730671.29894945,
+      "symbol": "-",
+      "parent": "parent#valantis",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Curvance",
+      "category": "Lending",
+      "tvl_usd": 128541140.4650149,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Theo Network thUSD",
+      "category": "RWA",
+      "tvl_usd": 128454846.02199416,
+      "symbol": "-",
+      "parent": "parent#theo",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "DFDV Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 128436272.56235015,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Yearn Finance",
+      "category": "Yield Aggregator",
+      "tvl_usd": 124581916.34744605,
+      "symbol": "YFI",
+      "parent": "parent#yearn",
+      "verdict": "HAS_TOKEN",
+      "token": "YFI",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "YFI"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Aster USDF",
+      "category": "Basis Trading",
+      "tvl_usd": 119645187.87112373,
+      "symbol": "ASTER",
+      "parent": "parent#astherus",
+      "verdict": "HAS_TOKEN",
+      "token": "ASTER",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ASTER"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Solv Basis Trading",
+      "category": "Basis Trading",
+      "tvl_usd": 119044672.57346494,
+      "symbol": "SOLV",
+      "parent": "parent#solv-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "SOLV",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SOLV"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Drift Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 116372518.15272075,
+      "symbol": "DRIFT",
+      "parent": "parent#drift",
+      "verdict": "HAS_TOKEN",
+      "token": "DRIFT",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "DRIFT"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Clearstar",
+      "category": "Risk Curators",
+      "tvl_usd": 115127191.40497519,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Aero Slipstream",
+      "category": "Dexs",
+      "tvl_usd": 114187226.57771656,
+      "symbol": "AERO",
+      "parent": "parent#aero-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "AERO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "AERO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Rhea Lend",
+      "category": "Lending",
+      "tvl_usd": 114007292.69566098,
+      "symbol": "RHEA",
+      "parent": "parent#rhea-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "RHEA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "RHEA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Tonstakers LSD",
+      "category": "Liquid Staking",
+      "tvl_usd": 113780777.01860985,
+      "symbol": "-",
+      "parent": "parent#tonstakers",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "FAssets",
+      "category": "Bridge",
+      "tvl_usd": 112567332.26018977,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "3Jane Lending",
+      "category": "Uncollateralized Lending",
+      "tvl_usd": 111952316.75386089,
+      "symbol": "-",
+      "parent": "parent#3jane",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Axelar",
+      "category": "Bridge",
+      "tvl_usd": 110939806.52453332,
+      "symbol": "AXL",
+      "parent": "parent#axelar-network",
+      "verdict": "HAS_TOKEN",
+      "token": "AXL",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "AXL"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Meteora DLMM",
+      "category": "Dexs",
+      "tvl_usd": 110630323.51031502,
+      "symbol": "MET",
+      "parent": "parent#meteora",
+      "verdict": "HAS_TOKEN",
+      "token": "MET",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "MET"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Valos",
+      "category": "RWA",
+      "tvl_usd": 106846998.71888958,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Lombard BTC.b",
+      "category": "Bridge",
+      "tvl_usd": 106253950.61167666,
+      "symbol": "BARD",
+      "parent": "parent#lombard-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "BARD",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "BARD"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Sanctum Infinity",
+      "category": "Dexs",
+      "tvl_usd": 106145015.18397789,
+      "symbol": "SANC",
+      "parent": "parent#sanctum",
+      "verdict": "HAS_TOKEN",
+      "token": "SANC",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SANC"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Ember",
+      "category": "RWA",
+      "tvl_usd": 106023384.52804485,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Suilend",
+      "category": "Lending",
+      "tvl_usd": 104920520.12110925,
+      "symbol": "SEND",
+      "parent": "parent#suilend-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "SEND",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SEND"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "b14g",
+      "category": "Restaking",
+      "tvl_usd": 104312263.26782367,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Shift DeFi",
+      "category": "Yield",
+      "tvl_usd": 102912676.59655683,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Lofty",
+      "category": "RWA",
+      "tvl_usd": 101512394.057164,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Liquity V1",
+      "category": "CDP",
+      "tvl_usd": 100971521.5798976,
+      "symbol": "LQTY",
+      "parent": "parent#liquity",
+      "verdict": "HAS_TOKEN",
+      "token": "LQTY",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "LQTY"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Phantom SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 97967222.3542121,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Stellar DeFi Hub",
+      "category": "Farm",
+      "tvl_usd": 92662783.3575663,
+      "symbol": "-",
+      "parent": "parent#sentora",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Stake DAO Yield",
+      "category": "Yield",
+      "tvl_usd": 91640689.66286162,
+      "symbol": "SDT",
+      "parent": "parent#stake-dao",
+      "verdict": "HAS_TOKEN",
+      "token": "SDT",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SDT"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "UNCX Network V2",
+      "category": "Token Locker",
+      "tvl_usd": 89525954.17275321,
+      "symbol": "UNCX",
+      "parent": "parent#uncx-network",
+      "verdict": "HAS_TOKEN",
+      "token": "UNCX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "UNCX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Blend Pools V2",
+      "category": "Lending",
+      "tvl_usd": 86883195.5014346,
+      "symbol": "BLND",
+      "parent": "parent#blend",
+      "verdict": "HAS_TOKEN",
+      "token": "BLND",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "BLND"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "K3 Capital",
+      "category": "Risk Curators",
+      "tvl_usd": 86831015.37221424,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Lighter Robinhood Perps",
+      "category": "Derivatives",
+      "tvl_usd": 86661575.67980926,
+      "symbol": "LIT",
+      "parent": "parent#lighter",
+      "verdict": "HAS_TOKEN",
+      "token": "LIT",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "LIT"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Frax USD",
+      "category": "RWA",
+      "tvl_usd": 86266938.6839939,
+      "symbol": "FRAX",
+      "parent": "parent#frax-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "FRAX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "FRAX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Lighter LLP",
+      "category": "Derivatives",
+      "tvl_usd": 86068243.957891,
+      "symbol": "LIT",
+      "parent": "parent#lighter",
+      "verdict": "HAS_TOKEN",
+      "token": "LIT",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "LIT"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Avant avUSD",
+      "category": "Basis Trading",
+      "tvl_usd": 83675142.04845397,
+      "symbol": "-",
+      "parent": "parent#avant-protocol",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Curve LlamaLend",
+      "category": "Lending",
+      "tvl_usd": 83538065.58746028,
+      "symbol": "CRV",
+      "parent": "parent#curve-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "CRV",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "CRV"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Keyrock",
+      "category": "Risk Curators",
+      "tvl_usd": 82652947.13357641,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "exSat Staking BTC",
+      "category": "Bridge",
+      "tvl_usd": 82107202.46286917,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Extended Perps",
+      "category": "Derivatives",
+      "tvl_usd": 80463438.44363843,
+      "symbol": "-",
+      "parent": "parent#extended",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Lorenzo sUSD1+",
+      "category": "Yield",
+      "tvl_usd": 79920622.05596231,
+      "symbol": "BANK",
+      "parent": "parent#lorenzo-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "BANK",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "BANK"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "The Vault Liquid Staking",
+      "category": "Liquid Staking",
+      "tvl_usd": 76410621.23780465,
+      "symbol": "V",
+      "parent": "parent#the-vault",
+      "verdict": "HAS_TOKEN",
+      "token": "V",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "V"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Bedrock uniBTC",
+      "category": "Anchor BTC",
+      "tvl_usd": 75659302.29656266,
+      "symbol": "BR",
+      "parent": "parent#bedrock",
+      "verdict": "HAS_TOKEN",
+      "token": "BR",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "BR"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "JPool",
+      "category": "Liquid Staking",
+      "tvl_usd": 75599003.61421238,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Reti Pooling",
+      "category": "Staking Pool",
+      "tvl_usd": 74494224.02102935,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Stargate V2",
+      "category": "Cross Chain Bridge",
+      "tvl_usd": 73680874.63952062,
+      "symbol": "STG",
+      "parent": "parent#stargate-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "STG",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "STG"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Armitage by Wintermute",
+      "category": "Risk Curators",
+      "tvl_usd": 71988331.58275287,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Tori Finance",
+      "category": "Basis Trading",
+      "tvl_usd": 71636984.1053114,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Frax Ether",
+      "category": "Liquid Staking",
+      "tvl_usd": 71575134.63079982,
+      "symbol": "FRAX",
+      "parent": "parent#frax-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "FRAX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "FRAX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Sky RWA",
+      "category": "RWA",
+      "tvl_usd": 69802049.02305816,
+      "symbol": "SKY",
+      "parent": "parent#maker",
+      "verdict": "HAS_TOKEN",
+      "token": "SKY",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SKY"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Circle Gateway",
+      "category": "Cross Chain Bridge",
+      "tvl_usd": 69595568.77785324,
+      "symbol": "-",
+      "parent": "parent#circle",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Polymarket Perps",
+      "category": "Derivatives",
+      "tvl_usd": 69077786.90776964,
+      "symbol": "-",
+      "parent": "parent#polymarket",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "SUNSwap V3",
+      "category": "Dexs",
+      "tvl_usd": 69018454.27896044,
+      "symbol": "SUN",
+      "parent": "parent#sun",
+      "verdict": "HAS_TOKEN",
+      "token": "SUN",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SUN"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Gami Labs",
+      "category": "Risk Curators",
+      "tvl_usd": 68897238.75997719,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Nexus Mutual Insurance",
+      "category": "Insurance",
+      "tvl_usd": 67942054.77946699,
+      "symbol": "NXM",
+      "parent": "parent#nexus-mutual",
+      "verdict": "HAS_TOKEN",
+      "token": "NXM",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "NXM"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Re7 Labs",
+      "category": "Risk Curators",
+      "tvl_usd": 67889350.80460891,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Bitget bgBTC",
+      "category": "Bridge",
+      "tvl_usd": 67410494.87303758,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "NAVI Lending",
+      "category": "Lending",
+      "tvl_usd": 67145548.98100789,
+      "symbol": "NAVX",
+      "parent": "parent#navi-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "NAVX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "NAVX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Phase Delegation",
+      "category": "Liquid Staking",
+      "tvl_usd": 65316151.19260825,
+      "symbol": "-",
+      "parent": "parent#phase",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Meta Pool Near",
+      "category": "Liquid Staking",
+      "tvl_usd": 64078052.83658067,
+      "symbol": "MPDAO",
+      "parent": "parent#meta-pool",
+      "verdict": "HAS_TOKEN",
+      "token": "MPDAO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "MPDAO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Axis",
+      "category": "Basis Trading",
+      "tvl_usd": 63643703.95689334,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Compound V2",
+      "category": "Lending",
+      "tvl_usd": 62339750.65888484,
+      "symbol": "COMP",
+      "parent": "parent#compound-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "COMP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "COMP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "USDCx",
+      "category": "Stablecoin Wrapper",
+      "tvl_usd": 62186126.687297024,
+      "symbol": "-",
+      "parent": "parent#circle",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "PancakeSwap Infinity",
+      "category": "Dexs",
+      "tvl_usd": 61236208.451860905,
+      "symbol": "CAKE",
+      "parent": "parent#pancakeswap",
+      "verdict": "HAS_TOKEN",
+      "token": "CAKE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "CAKE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "SoSoValue Indexes",
+      "category": "Indexes",
+      "tvl_usd": 60980093.34347936,
+      "symbol": "SOSO",
+      "parent": "parent#sosovalue",
+      "verdict": "HAS_TOKEN",
+      "token": "SOSO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SOSO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Avalon CeDeFi",
+      "category": "Anchor BTC",
+      "tvl_usd": 60541821.10778104,
+      "symbol": "AVL",
+      "parent": "parent#avalon-labs",
+      "verdict": "HAS_TOKEN",
+      "token": "AVL",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "AVL"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Marinade Select",
+      "category": "Staking Pool",
+      "tvl_usd": 58555912.46114275,
+      "symbol": "MNDE",
+      "parent": "parent#marinade-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "MNDE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "MNDE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "edgeX Bridge",
+      "category": "Bridge",
+      "tvl_usd": 57710197.454086,
+      "symbol": "EDGE",
+      "parent": "parent#edgex",
+      "verdict": "HAS_TOKEN",
+      "token": "EDGE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "EDGE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Bybit Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 56747199.13881319,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Vesper V1",
+      "category": "Yield Aggregator",
+      "tvl_usd": 56619957.867962934,
+      "symbol": "VSP",
+      "parent": "parent#vesper",
+      "verdict": "HAS_TOKEN",
+      "token": "VSP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "VSP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "RHEA LST",
+      "category": "Liquid Staking",
+      "tvl_usd": 56144111.980098516,
+      "symbol": "-",
+      "parent": "parent#rhea-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "RHEA",
+      "method": "parent_sibling_symbol",
+      "parent_sibling_symbols": [
+        "RHEA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "dYdX V4",
+      "category": "Derivatives",
+      "tvl_usd": 54615650.11092964,
+      "symbol": "dYdX",
+      "parent": "parent#dydx",
+      "verdict": "HAS_TOKEN",
+      "token": "dYdX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "DYDX",
+        "dYdX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Stacks sBTC",
+      "category": "Bridge",
+      "tvl_usd": 54071737.1509021,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Kamino Liquidity",
+      "category": "Liquidity Manager",
+      "tvl_usd": 53045051.71457796,
+      "symbol": "KMNO",
+      "parent": "parent#kamino-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "KMNO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "KMNO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "IPOR Fusion",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 52762503.25724785,
+      "symbol": "-",
+      "parent": "parent#ipor",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "AZverse Perps",
+      "category": "Derivatives",
+      "tvl_usd": 52198096.246312924,
+      "symbol": "-",
+      "parent": "parent#azverse",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "stake.link liquid",
+      "category": "Liquid Staking",
+      "tvl_usd": 51151726.31948351,
+      "symbol": "SDL",
+      "parent": "parent#stake.link",
+      "verdict": "HAS_TOKEN",
+      "token": "SDL",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SDL"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Aerodrome Slipstream",
+      "category": "Dexs",
+      "tvl_usd": 50385509.13100294,
+      "symbol": "AERO",
+      "parent": "parent#aero-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "AERO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "AERO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Sky Money",
+      "category": "Risk Curators",
+      "tvl_usd": 50343260.610313654,
+      "symbol": "SKY",
+      "parent": "parent#maker",
+      "verdict": "HAS_TOKEN",
+      "token": "SKY",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SKY"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "VVS Standard",
+      "category": "Dexs",
+      "tvl_usd": 49840894.699955314,
+      "symbol": "VVS",
+      "parent": "parent#vvs-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "VVS",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "VVS"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "StackingDAO",
+      "category": "Liquid Staking",
+      "tvl_usd": 49613622.14761034,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Save",
+      "category": "Lending",
+      "tvl_usd": 49526733.526844144,
+      "symbol": "SAVE",
+      "parent": "parent#save-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "SAVE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SAVE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Arcus Perps",
+      "category": "Derivatives",
+      "tvl_usd": 49018291.96783393,
+      "symbol": "-",
+      "parent": "parent#arcus",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Arrakis Modular",
+      "category": "Liquidity Manager",
+      "tvl_usd": 48207755.192622535,
+      "symbol": "-",
+      "parent": "parent#arrakis-finance",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Loopscale Lending",
+      "category": "Lending",
+      "tvl_usd": 47276830.70176847,
+      "symbol": "-",
+      "parent": "parent#loopscale",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "TxFlow Bridge",
+      "category": "Bridge",
+      "tvl_usd": 46729759.477927,
+      "symbol": "-",
+      "parent": "parent#txflow",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bridge_of_other_chain"
+      ]
+    },
+    {
+      "name": "Rysk V12",
+      "category": "Options Vault",
+      "tvl_usd": 46099430.41507597,
+      "symbol": "-",
+      "parent": "parent#rysk-finance",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Current",
+      "category": "Lending",
+      "tvl_usd": 45782132.71679218,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "3F",
+      "category": "Leveraged Farming",
+      "tvl_usd": 45544561.9369591,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "JagPool Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 45528839.2934,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Exponent Yield Exchange",
+      "category": "Yield",
+      "tvl_usd": 44203667.54151716,
+      "symbol": "-",
+      "parent": "parent#exponent",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Flux Finance",
+      "category": "Lending",
+      "tvl_usd": 43208703.520438984,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Grvt Bridge",
+      "category": "Bridge",
+      "tvl_usd": 42491283.136870205,
+      "symbol": "GRVT",
+      "parent": "parent#grvt",
+      "verdict": "HAS_TOKEN",
+      "token": "GRVT",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "GRVT"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Liquity V2",
+      "category": "CDP",
+      "tvl_usd": 42391702.81543962,
+      "symbol": "LQTY",
+      "parent": "parent#liquity",
+      "verdict": "HAS_TOKEN",
+      "token": "LQTY",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "LQTY"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Lombard Vaults",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 41812530.12303024,
+      "symbol": "BARD",
+      "parent": "parent#lombard-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "BARD",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "BARD"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Lista DEX",
+      "category": "Dexs",
+      "tvl_usd": 41118582.85353975,
+      "symbol": "LISTA",
+      "parent": "parent#lista-dao",
+      "verdict": "HAS_TOKEN",
+      "token": "LISTA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "LISTA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "SolvBTC LSTs",
+      "category": "Restaked BTC",
+      "tvl_usd": 41086675.34842001,
+      "symbol": "-",
+      "parent": "parent#solv-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "SOLV",
+      "method": "parent_sibling_symbol",
+      "parent_sibling_symbols": [
+        "SOLV"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "SUNSwap V1",
+      "category": "Dexs",
+      "tvl_usd": 40936006.33298199,
+      "symbol": "SUN",
+      "parent": "parent#sun",
+      "verdict": "HAS_TOKEN",
+      "token": "SUN",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SUN"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Yuzu Money",
+      "category": "Yield",
+      "tvl_usd": 40115241.9536341,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "SoDEX Bridge",
+      "category": "Bridge",
+      "tvl_usd": 39721185.98758097,
+      "symbol": "SOSO",
+      "parent": "parent#sosovalue",
+      "verdict": "HAS_TOKEN",
+      "token": "SOSO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SOSO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Solv Strategies",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 39693611.21428782,
+      "symbol": "-",
+      "parent": "parent#solv-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "SOLV",
+      "method": "parent_sibling_symbol",
+      "parent_sibling_symbols": [
+        "SOLV"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Gate SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 39285929.76116821,
+      "symbol": "-",
+      "parent": "parent#gate-products",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "JupUSD",
+      "category": "Stablecoin Issuer",
+      "tvl_usd": 39261922.37883225,
+      "symbol": "JUP",
+      "parent": "parent#jupiter",
+      "verdict": "HAS_TOKEN",
+      "token": "JUP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "JUP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Nado Spot",
+      "category": "Dexs",
+      "tvl_usd": 39249849.1239459,
+      "symbol": "-",
+      "parent": "parent#nado",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Tulipa Capital",
+      "category": "Risk Curators",
+      "tvl_usd": 39032871.345849946,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Noon",
+      "category": "Yield",
+      "tvl_usd": 38175118.16575633,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Firelight",
+      "category": "Insurance",
+      "tvl_usd": 37595994.69923191,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "OKX xBTC",
+      "category": "Bridge",
+      "tvl_usd": 37572123.11628566,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Mezo Earn",
+      "category": "Governance Incentives",
+      "tvl_usd": 37179716.86885245,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Project 0 Lending",
+      "category": "Lending",
+      "tvl_usd": 37001866.68223306,
+      "symbol": "-",
+      "parent": "parent#project-0",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Sanctum Reserve",
+      "category": "Yield",
+      "tvl_usd": 36479063.42050981,
+      "symbol": "SANC",
+      "parent": "parent#sanctum",
+      "verdict": "HAS_TOKEN",
+      "token": "SANC",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SANC"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "SpringSui",
+      "category": "Liquid Staking",
+      "tvl_usd": 36033134.93579552,
+      "symbol": "-",
+      "parent": "parent#suilend-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "SEND",
+      "method": "parent_sibling_symbol",
+      "parent_sibling_symbols": [
+        "SEND"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Aerodrome V1",
+      "category": "Dexs",
+      "tvl_usd": 35993738.246659696,
+      "symbol": "AERO",
+      "parent": "parent#aero-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "AERO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "AERO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Makina",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 35526930.30258084,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Aero Basic",
+      "category": "Dexs",
+      "tvl_usd": 35056104.44600852,
+      "symbol": "AERO",
+      "parent": "parent#aero-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "AERO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "AERO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Zircuit Staking",
+      "category": "Farm",
+      "tvl_usd": 34958491.8203293,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Lista Launchpool Staking",
+      "category": "Yield",
+      "tvl_usd": 34519760.24362561,
+      "symbol": "LISTA",
+      "parent": "parent#lista-dao",
+      "verdict": "HAS_TOKEN",
+      "token": "LISTA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "LISTA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Unitas USDu",
+      "category": "Basis Trading",
+      "tvl_usd": 34355472.319046855,
+      "symbol": "UP",
+      "parent": "parent#unitas",
+      "verdict": "HAS_TOKEN",
+      "token": "UP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "UP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Aegis YUSD",
+      "category": "Basis Trading",
+      "tvl_usd": 34182286.34279385,
+      "symbol": "-",
+      "parent": "parent#aegis",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Fira",
+      "category": "Lending",
+      "tvl_usd": 33849869.77607324,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "CommunityV3",
+      "category": "Dexs",
+      "tvl_usd": 33241567.73551908,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Aster asBNB",
+      "category": "Yield",
+      "tvl_usd": 33081795.028726947,
+      "symbol": "ASTER",
+      "parent": "parent#astherus",
+      "verdict": "HAS_TOKEN",
+      "token": "ASTER",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ASTER"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Origin Ether",
+      "category": "Liquid Staking",
+      "tvl_usd": 32922759.4265668,
+      "symbol": "OGN",
+      "parent": "parent#origin-defi",
+      "verdict": "HAS_TOKEN",
+      "token": "OGN",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "OGN"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Meteora DAMM V1",
+      "category": "Dexs",
+      "tvl_usd": 32745196.225754566,
+      "symbol": "MET",
+      "parent": "parent#meteora",
+      "verdict": "HAS_TOKEN",
+      "token": "MET",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "MET"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Figure Markets Prime",
+      "category": "Lending",
+      "tvl_usd": 32408630.1865208,
+      "symbol": "-",
+      "parent": "parent#figure-markets",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Yearn Curating",
+      "category": "Risk Curators",
+      "tvl_usd": 32381638.29053132,
+      "symbol": "YFI",
+      "parent": "parent#yearn",
+      "verdict": "HAS_TOKEN",
+      "token": "YFI",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "YFI"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Meteora vaults",
+      "category": "Yield Aggregator",
+      "tvl_usd": 32327604.551172517,
+      "symbol": "MET",
+      "parent": "parent#meteora",
+      "verdict": "HAS_TOKEN",
+      "token": "MET",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "MET"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Starknet BTC Staking",
+      "category": "Staking Pool",
+      "tvl_usd": 32240914.70287975,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Bitget SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 32230511.210230187,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "STKESOL by SOL Strategies",
+      "category": "Liquid Staking",
+      "tvl_usd": 32148855.569840137,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Zest V2",
+      "category": "Lending",
+      "tvl_usd": 31898219.991153196,
+      "symbol": "ZEST",
+      "parent": "parent#zest",
+      "verdict": "HAS_TOKEN",
+      "token": "ZEST",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ZEST"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Vishwa",
+      "category": "Anchor BTC",
+      "tvl_usd": 31667432.088677783,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Helius Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 31474667.390757896,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Project X",
+      "category": "Dexs",
+      "tvl_usd": 31351173.04436514,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Drakewell USDdw",
+      "category": "Basis Trading",
+      "tvl_usd": 30836693.88600523,
+      "symbol": "-",
+      "parent": "parent#drakewell",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Metric V1",
+      "category": "Dexs",
+      "tvl_usd": 30567393.93979776,
+      "symbol": "-",
+      "parent": "parent#metric",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "UltraYield Curator",
+      "category": "Risk Curators",
+      "tvl_usd": 30436134.72448441,
+      "symbol": "-",
+      "parent": "parent#ultrayield",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "BDEX V3",
+      "category": "Dexs",
+      "tvl_usd": 30392451.654569726,
+      "symbol": "-",
+      "parent": "parent#bdex",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "crvUSD",
+      "category": "CDP",
+      "tvl_usd": 30001629.252633516,
+      "symbol": "CRV",
+      "parent": "parent#curve-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "CRV",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "CRV"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Bucket Protocol V2",
+      "category": "CDP",
+      "tvl_usd": 29901382.685894858,
+      "symbol": "-",
+      "parent": "parent#bucket-protocol",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Aera V2",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 29873265.35607085,
+      "symbol": "-",
+      "parent": "parent#aera",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Kinetiq kmHYPE",
+      "category": "Liquid Staking",
+      "tvl_usd": 29728248.91713553,
+      "symbol": "KNTQ",
+      "parent": "parent#kinetiq",
+      "verdict": "HAS_TOKEN",
+      "token": "KNTQ",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "KNTQ"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Plasma Saving Vaults",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 29553974.89758992,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Plasma One",
+      "category": "Crypto Card Issuer",
+      "tvl_usd": 29385983.1191986,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "RealT RMM Marketplace V2",
+      "category": "Lending",
+      "tvl_usd": 28915313.492198344,
+      "symbol": "REG",
+      "parent": "parent#realt",
+      "verdict": "HAS_TOKEN",
+      "token": "REG",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "REG"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Jupiter Lend DEX",
+      "category": "Dexs",
+      "tvl_usd": 28868695.006834224,
+      "symbol": "JUP",
+      "parent": "parent#jupiter",
+      "verdict": "HAS_TOKEN",
+      "token": "JUP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "JUP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Gamma Research",
+      "category": "Risk Curators",
+      "tvl_usd": 28605613.09518619,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Alchemix V3",
+      "category": "Synthetics",
+      "tvl_usd": 28376161.059058342,
+      "symbol": "ALCX",
+      "parent": "parent#alchemix",
+      "verdict": "HAS_TOKEN",
+      "token": "ALCX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ALCX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Anemoy Capital",
+      "category": "RWA",
+      "tvl_usd": 26988747.52287695,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "SushiSwap V3",
+      "category": "Dexs",
+      "tvl_usd": 26849450.40573953,
+      "symbol": "SUSHI",
+      "parent": "parent#sushi",
+      "verdict": "HAS_TOKEN",
+      "token": "SUSHI",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SUSHI"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Forward Industries SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 26539627.84938962,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Phoenix Perp",
+      "category": "Derivatives",
+      "tvl_usd": 26312680.565451145,
+      "symbol": "-",
+      "parent": "parent#phoenix",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Manta CeDeFi",
+      "category": "Basis Trading",
+      "tvl_usd": 26193797.069494385,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "PulseX V1",
+      "category": "Dexs",
+      "tvl_usd": 26063752.99078729,
+      "symbol": "PLSX",
+      "parent": "parent#pulsex",
+      "verdict": "HAS_TOKEN",
+      "token": "PLSX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "PLSX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Ethena Pay",
+      "category": "Crypto Card Issuer",
+      "tvl_usd": 25525682.50811051,
+      "symbol": "-",
+      "parent": "parent#ethena",
+      "verdict": "HAS_TOKEN",
+      "token": "ENA",
+      "method": "parent_sibling_symbol",
+      "parent_sibling_symbols": [
+        "ENA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Felix Vaults",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 25135708.705531463,
+      "symbol": "-",
+      "parent": "parent#felix",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "xALGO Liquid Staking",
+      "category": "Liquid Staking",
+      "tvl_usd": 25091827.36058961,
+      "symbol": "FOLKS",
+      "parent": "parent#folks-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "FOLKS",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "FOLKS"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Pharaoh V3",
+      "category": "Dexs",
+      "tvl_usd": 24622766.533188395,
+      "symbol": "PHAR",
+      "parent": "parent#pharaoh-exchange",
+      "verdict": "HAS_TOKEN",
+      "token": "PHAR",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "PHAR"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "August Digital",
+      "category": "Risk Curators",
+      "tvl_usd": 24330279.56516519,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Kinetiq Earn",
+      "category": "Yield Aggregator",
+      "tvl_usd": 23981110.872051,
+      "symbol": "KNTQ",
+      "parent": "parent#kinetiq",
+      "verdict": "HAS_TOKEN",
+      "token": "KNTQ",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "KNTQ"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Apex Omni",
+      "category": "Derivatives",
+      "tvl_usd": 23752989.675063334,
+      "symbol": "-",
+      "parent": "parent#apex-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "APEX",
+      "method": "parent_sibling_symbol",
+      "parent_sibling_symbols": [
+        "APEX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "GoldFinger",
+      "category": "RWA",
+      "tvl_usd": 23543914.412794158,
+      "symbol": "ART",
+      "parent": null,
+      "verdict": "HAS_TOKEN",
+      "token": "ART",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Avant avETH",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 23372793.92045628,
+      "symbol": "-",
+      "parent": "parent#avant-protocol",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "XRPL DEX",
+      "category": "Dexs",
+      "tvl_usd": 22987177.505994093,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Curve LlamaLend V2",
+      "category": "Lending",
+      "tvl_usd": 22975356.862445187,
+      "symbol": "CRV",
+      "parent": "parent#curve-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "CRV",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "CRV"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Folks Finance Lending",
+      "category": "Lending",
+      "tvl_usd": 22809096.016048715,
+      "symbol": "FOLKS",
+      "parent": "parent#folks-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "FOLKS",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "FOLKS"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "IDEX V1",
+      "category": "Dexs",
+      "tvl_usd": 22803459.076816384,
+      "symbol": "IDEX",
+      "parent": "parent#idex",
+      "verdict": "HAS_TOKEN",
+      "token": "IDEX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "IDEX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Origami Finance",
+      "category": "Leveraged Farming",
+      "tvl_usd": 22636568.019532505,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Vaulta REX",
+      "category": "Lending",
+      "tvl_usd": 22241393.438061267,
+      "symbol": "EOS",
+      "parent": null,
+      "verdict": "HAS_TOKEN",
+      "token": "EOS",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Hylo Protocol",
+      "category": "Dual-Token Stablecoin",
+      "tvl_usd": 21967183.280921742,
+      "symbol": "-",
+      "parent": "parent#hylo",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Perena Vaults",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 21814663.153898,
+      "symbol": "-",
+      "parent": "parent#perena",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Liminal Basis",
+      "category": "Basis Trading",
+      "tvl_usd": 21407315.568981674,
+      "symbol": "-",
+      "parent": "parent#liminal",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "marginfi Lending",
+      "category": "Lending",
+      "tvl_usd": 21365209.13253166,
+      "symbol": "-",
+      "parent": "parent#marginfi",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "GoPlus Locker V3",
+      "category": "Token Locker",
+      "tvl_usd": 21361705.47443719,
+      "symbol": "GPS",
+      "parent": "parent#goplus-security",
+      "verdict": "HAS_TOKEN",
+      "token": "GPS",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "GPS"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "NodeDAO",
+      "category": "Liquid Staking",
+      "tvl_usd": 21102417.78717803,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "D2 Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 21096893.979933307,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Waterline",
+      "category": "Risk Curators",
+      "tvl_usd": 20592008.12408578,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "RNT Lend",
+      "category": "Lending",
+      "tvl_usd": 20588195.805127706,
+      "symbol": "RNT",
+      "parent": null,
+      "verdict": "HAS_TOKEN",
+      "token": "RNT",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Papertrade",
+      "category": "Derivatives",
+      "tvl_usd": 20297571.29814865,
+      "symbol": "PAPER",
+      "parent": null,
+      "verdict": "HAS_TOKEN",
+      "token": "PAPER",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Pacifica Bridge",
+      "category": "Bridge",
+      "tvl_usd": 20254057.35244421,
+      "symbol": "-",
+      "parent": "parent#pacifica",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bridge_of_other_chain"
+      ]
+    },
+    {
+      "name": "BisonFi",
+      "category": "Dexs",
+      "tvl_usd": 20174866.98893963,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Haedal Protocol",
+      "category": "Liquid Staking",
+      "tvl_usd": 19883973.776956357,
+      "symbol": "HAEDAL",
+      "parent": "parent#haedal",
+      "verdict": "HAS_TOKEN",
+      "token": "HAEDAL",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "HAEDAL"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Buzz Farming",
+      "category": "Farm",
+      "tvl_usd": 19824746.105268892,
+      "symbol": "B2",
+      "parent": null,
+      "verdict": "HAS_TOKEN",
+      "token": "B2",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Templar Lending",
+      "category": "Lending",
+      "tvl_usd": 19799618.748809002,
+      "symbol": "-",
+      "parent": "parent#templar-protocol",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Lulo",
+      "category": "Yield Aggregator",
+      "tvl_usd": 19404638.723439083,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Neutral Trade",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 19395946.031997833,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Decibel",
+      "category": "Derivatives",
+      "tvl_usd": 19334438.219231315,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "RISEx",
+      "category": "Derivatives",
+      "tvl_usd": 19283146.060923908,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "SunX Bridge",
+      "category": "Bridge",
+      "tvl_usd": 19188858.85230591,
+      "symbol": "SUN",
+      "parent": "parent#sun",
+      "verdict": "HAS_TOKEN",
+      "token": "SUN",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SUN"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Paradex Bridge",
+      "category": "Bridge",
+      "tvl_usd": 19077315.18040039,
+      "symbol": "DIME",
+      "parent": "parent#paradex",
+      "verdict": "HAS_TOKEN",
+      "token": "DIME",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "DIME"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Definity Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 18955880.413102645,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Bitlayer YBTC Family",
+      "category": "Anchor BTC",
+      "tvl_usd": 18920318.03744621,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Exponent Risk Tranching",
+      "category": "Yield",
+      "tvl_usd": 18869398.127568323,
+      "symbol": "-",
+      "parent": "parent#exponent",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Mystic Finance Lending",
+      "category": "Lending",
+      "tvl_usd": 18865832.58569355,
+      "symbol": "-",
+      "parent": "parent#mystic-finance",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Rhea Dex",
+      "category": "Dexs",
+      "tvl_usd": 18837084.26517774,
+      "symbol": "RHEA",
+      "parent": "parent#rhea-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "RHEA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "RHEA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "vfat.io",
+      "category": "Yield Aggregator",
+      "tvl_usd": 18756169.445421908,
+      "symbol": "-",
+      "parent": "parent#vfat",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Agua",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 18751270.63148065,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "XION Finance",
+      "category": "Chain",
+      "tvl_usd": 18738583.14025227,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Ring Few",
+      "category": "Bridge",
+      "tvl_usd": 18474267.544286083,
+      "symbol": "-",
+      "parent": "parent#ring-protocol",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "40 Acres",
+      "category": "Lending",
+      "tvl_usd": 18361087.46850135,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Y10K Capital",
+      "category": "Risk Curators",
+      "tvl_usd": 18288750.07200808,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Frax",
+      "category": "Algo-Stables",
+      "tvl_usd": 18051384.67035342,
+      "symbol": "FRAX",
+      "parent": "parent#frax-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "FRAX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "FRAX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Crypto.com Liquid Staking",
+      "category": "Liquid Staking",
+      "tvl_usd": 17847175.732338745,
+      "symbol": "-",
+      "parent": "parent#crypto.com",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "NEMO Trading",
+      "category": "Risk Curators",
+      "tvl_usd": 17837401.621583983,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "nest CL",
+      "category": "Dexs",
+      "tvl_usd": 17755884.85757864,
+      "symbol": "NEST",
+      "parent": "parent#nest",
+      "verdict": "HAS_TOKEN",
+      "token": "NEST",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "NEST"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "DeFindex",
+      "category": "Yield Aggregator",
+      "tvl_usd": 17310764.335685976,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Aerodrome Ignition",
+      "category": "Launchpad",
+      "tvl_usd": 17301884.894918326,
+      "symbol": "AERO",
+      "parent": "parent#aero-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "AERO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "AERO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Native Credit Pool",
+      "category": "Lending",
+      "tvl_usd": 17131359.290451605,
+      "symbol": "-",
+      "parent": "parent#native",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "GMX Solana",
+      "category": "Derivatives",
+      "tvl_usd": 17109787.095157817,
+      "symbol": "-",
+      "parent": "parent#gmx",
+      "verdict": "HAS_TOKEN",
+      "token": "GMX",
+      "method": "parent_sibling_symbol",
+      "parent_sibling_symbols": [
+        "GMX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "wTAO",
+      "category": "Bridge",
+      "tvl_usd": 16885684.227175795,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Stakee",
+      "category": "Liquid Staking",
+      "tvl_usd": 16839912.7276916,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "ObeliskBTC",
+      "category": "Bridge",
+      "tvl_usd": 16516745.039667202,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Cetus CLMM",
+      "category": "Dexs",
+      "tvl_usd": 16460253.708963772,
+      "symbol": "CETUS",
+      "parent": "parent#cetus",
+      "verdict": "HAS_TOKEN",
+      "token": "CETUS",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "CETUS"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Katana Pre-Launch",
+      "category": "Farm",
+      "tvl_usd": 16432143.306381764,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Swell Liquid Restaking",
+      "category": "Liquid Restaking",
+      "tvl_usd": 16330847.601616418,
+      "symbol": "SWELL",
+      "parent": "parent#swell",
+      "verdict": "HAS_TOKEN",
+      "token": "SWELL",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SWELL"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Chiliz Governance Staking",
+      "category": "Chain",
+      "tvl_usd": 16296927.631799635,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Sushi Stellar",
+      "category": "Dexs",
+      "tvl_usd": 15999110.826184725,
+      "symbol": "SUSHI",
+      "parent": "parent#sushi",
+      "verdict": "HAS_TOKEN",
+      "token": "SUSHI",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SUSHI"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Hakutora",
+      "category": "Risk Curators",
+      "tvl_usd": 15798938.905819407,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Hyperbeat Earn",
+      "category": "Yield Aggregator",
+      "tvl_usd": 15528048.270080905,
+      "symbol": "-",
+      "parent": "parent#hyperbeat",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "UNCX Network V3",
+      "category": "Token Locker",
+      "tvl_usd": 15423441.133745318,
+      "symbol": "UNCX",
+      "parent": "parent#uncx-network",
+      "verdict": "HAS_TOKEN",
+      "token": "UNCX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "UNCX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Chain Fusion",
+      "category": "Decentralized BTC",
+      "tvl_usd": 15405376.97311037,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "NUVA",
+      "category": "Yield",
+      "tvl_usd": 15386249.866845619,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Adrastea Validator",
+      "category": "Staking Pool",
+      "tvl_usd": 15075041.59148273,
+      "symbol": "-",
+      "parent": "parent#adrastea",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Swell Liquid Staking",
+      "category": "Liquid Staking",
+      "tvl_usd": 15038151.941425245,
+      "symbol": "SWELL",
+      "parent": "parent#swell",
+      "verdict": "HAS_TOKEN",
+      "token": "SWELL",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SWELL"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Fraxlend",
+      "category": "Lending",
+      "tvl_usd": 15013099.588545606,
+      "symbol": "FRAX",
+      "parent": "parent#frax-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "FRAX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "FRAX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Japan Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 15010659.231925203,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "UltraYield Vaults",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 14996562.997699717,
+      "symbol": "-",
+      "parent": "parent#ultrayield",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Bedrock uniETH",
+      "category": "Liquid Restaking",
+      "tvl_usd": 14967282.709437177,
+      "symbol": "BR",
+      "parent": "parent#bedrock",
+      "verdict": "HAS_TOKEN",
+      "token": "BR",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "BR"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Quickswap V3",
+      "category": "Dexs",
+      "tvl_usd": 14939586.733380899,
+      "symbol": "QUICK",
+      "parent": "parent#quickswap",
+      "verdict": "HAS_TOKEN",
+      "token": "QUICK",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "QUICK"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Orderly Bridge",
+      "category": "Bridge",
+      "tvl_usd": 14707919.3339925,
+      "symbol": "ORDER",
+      "parent": "parent#orderly-network",
+      "verdict": "HAS_TOKEN",
+      "token": "ORDER",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ORDER"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "DODO AMM",
+      "category": "Dexs",
+      "tvl_usd": 14490139.3171852,
+      "symbol": "DODO",
+      "parent": "parent#dodo",
+      "verdict": "HAS_TOKEN",
+      "token": "DODO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "DODO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Zoo Finance",
+      "category": "Yield",
+      "tvl_usd": 14287665.41494717,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "DAMM Capital",
+      "category": "Risk Curators",
+      "tvl_usd": 14198852.897890236,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Paimon",
+      "category": "RWA",
+      "tvl_usd": 14155775.41982028,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "9Summits",
+      "category": "Risk Curators",
+      "tvl_usd": 14009476.353991475,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Aevo Perps",
+      "category": "Derivatives",
+      "tvl_usd": 13276315.62301011,
+      "symbol": "AEVO",
+      "parent": "parent#aevo",
+      "verdict": "HAS_TOKEN",
+      "token": "AEVO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "AEVO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Clearpool TPOOL",
+      "category": "RWA",
+      "tvl_usd": 13226021.330735723,
+      "symbol": "CLEAR",
+      "parent": "parent#clearpool",
+      "verdict": "HAS_TOKEN",
+      "token": "CLEAR",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "CLEAR"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Syntropia",
+      "category": "Yield Aggregator",
+      "tvl_usd": 13198150.766497606,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Vesu",
+      "category": "Lending",
+      "tvl_usd": 13126661.300516104,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Flowdesk",
+      "category": "Risk Curators",
+      "tvl_usd": 12823170.73522081,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Goose",
+      "category": "CeDeFi",
+      "tvl_usd": 12803325.87906335,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Agni Finance",
+      "category": "Dexs",
+      "tvl_usd": 12679594.817061257,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "RockSolid Network",
+      "category": "Yield",
+      "tvl_usd": 12440358.989479763,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Volo LST",
+      "category": "Liquid Staking",
+      "tvl_usd": 12403670.051628323,
+      "symbol": "NAVX",
+      "parent": "parent#navi-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "NAVX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "NAVX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Defa By InvoiceMate",
+      "category": "RWA",
+      "tvl_usd": 12338093.328574216,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Felix CDP",
+      "category": "CDP",
+      "tvl_usd": 12267109.954499561,
+      "symbol": "-",
+      "parent": "parent#felix",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Meteora DAMM V2",
+      "category": "Dexs",
+      "tvl_usd": 12214832.062394567,
+      "symbol": "MET",
+      "parent": "parent#meteora",
+      "verdict": "HAS_TOKEN",
+      "token": "MET",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "MET"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "River Omni-CDP",
+      "category": "CeDeFi",
+      "tvl_usd": 12168694.324597307,
+      "symbol": "RIVER",
+      "parent": "parent#river-inc",
+      "verdict": "HAS_TOKEN",
+      "token": "RIVER",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "RIVER",
+        "River Pts"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Hylo LSTs",
+      "category": "Liquid Staking",
+      "tvl_usd": 11982390.402798314,
+      "symbol": "-",
+      "parent": "parent#hylo",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "STRATO CDP",
+      "category": "CDP",
+      "tvl_usd": 11915937.311371062,
+      "symbol": "-",
+      "parent": "parent#strato",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Puffer Stake",
+      "category": "Liquid Restaking",
+      "tvl_usd": 11763369.435992038,
+      "symbol": "PUFFER",
+      "parent": "parent#puffer-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "PUFFER",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "PUFFER"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Balancer V2",
+      "category": "Dexs",
+      "tvl_usd": 11667019.718337223,
+      "symbol": "BAL",
+      "parent": "parent#balancer",
+      "verdict": "HAS_TOKEN",
+      "token": "BAL",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "BAL"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "T3tris Finance",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 11654793.127248755,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Flex",
+      "category": "Lending",
+      "tvl_usd": 11640250.65826422,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "StakeStone STONE",
+      "category": "Liquid Staking",
+      "tvl_usd": 11580564.0737498,
+      "symbol": "STO",
+      "parent": "parent#stakestone",
+      "verdict": "HAS_TOKEN",
+      "token": "STO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "STO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Exponent Strategy Vaults",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 11515439.702799743,
+      "symbol": "-",
+      "parent": "parent#exponent",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "BounceBit Prime",
+      "category": "Basis Trading",
+      "tvl_usd": 11447859.733417999,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "FstSwap",
+      "category": "Dexs",
+      "tvl_usd": 11359776.170779837,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Futarchy AMM",
+      "category": "Dexs",
+      "tvl_usd": 11279796.891006555,
+      "symbol": "META",
+      "parent": "parent#metadao",
+      "verdict": "HAS_TOKEN",
+      "token": "META",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "META"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Kodiak Islands",
+      "category": "Liquidity Manager",
+      "tvl_usd": 11144611.33115618,
+      "symbol": "KDK",
+      "parent": "parent#kodiak",
+      "verdict": "HAS_TOKEN",
+      "token": "KDK",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "KDK"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "RIF ON CHAIN",
+      "category": "Dual-Token Stablecoin",
+      "tvl_usd": 11120357.108522374,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Sovryn Zero",
+      "category": "CDP",
+      "tvl_usd": 10974928.282837749,
+      "symbol": "SOV",
+      "parent": "parent#sovryn",
+      "verdict": "HAS_TOKEN",
+      "token": "SOV",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SOV"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "PulseX V2",
+      "category": "Dexs",
+      "tvl_usd": 10923389.518522328,
+      "symbol": "PLSX",
+      "parent": "parent#pulsex",
+      "verdict": "HAS_TOKEN",
+      "token": "PLSX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "PLSX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Raiku Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 10764182.964974562,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Superform",
+      "category": "Yield Aggregator",
+      "tvl_usd": 10630959.879519781,
+      "symbol": "UP",
+      "parent": null,
+      "verdict": "HAS_TOKEN",
+      "token": "UP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "GLIF",
+      "category": "Liquid Staking",
+      "tvl_usd": 10592709.992216978,
+      "symbol": "GLF",
+      "parent": null,
+      "verdict": "HAS_TOKEN",
+      "token": "GLF",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Jito Restaking",
+      "category": "Restaking",
+      "tvl_usd": 10496687.029082237,
+      "symbol": "JTO",
+      "parent": "parent#jito",
+      "verdict": "HAS_TOKEN",
+      "token": "JTO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "JTO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "SaucerSwap V2",
+      "category": "Dexs",
+      "tvl_usd": 10492733.353416163,
+      "symbol": "SAUCE",
+      "parent": "parent#saucerswap",
+      "verdict": "HAS_TOKEN",
+      "token": "SAUCE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SAUCE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Alpaca Leveraged Yield Farming",
+      "category": "Leveraged Farming",
+      "tvl_usd": 10491683.92711696,
+      "symbol": "ALPACA",
+      "parent": "parent#alpaca-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "ALPACA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ALPACA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Noble",
+      "category": "Chain",
+      "tvl_usd": 10491356.017704265,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "DeepBook V3",
+      "category": "Dexs",
+      "tvl_usd": 10266509.718981085,
+      "symbol": "DEEP",
+      "parent": "parent#deepbook",
+      "verdict": "HAS_TOKEN",
+      "token": "DEEP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "DEEP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Gain",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 10231496.31554316,
+      "symbol": "KERNEL",
+      "parent": "parent#kelp-dao",
+      "verdict": "HAS_TOKEN",
+      "token": "KERNEL",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "KERNEL"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Stellar DEX",
+      "category": "Dexs",
+      "tvl_usd": 10129290.630725678,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Minswap DEX",
+      "category": "Dexs",
+      "tvl_usd": 10062158.15962888,
+      "symbol": "MIN",
+      "parent": "parent#minswap",
+      "verdict": "HAS_TOKEN",
+      "token": "MIN",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "MIN"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "YieldFi",
+      "category": "Yield Aggregator",
+      "tvl_usd": 10061247.342859471,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Steer Protocol",
+      "category": "Liquidity Manager",
+      "tvl_usd": 10049538.426863145,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Hyperbeat LST",
+      "category": "Liquid Staking",
+      "tvl_usd": 10014084.824585816,
+      "symbol": "-",
+      "parent": "parent#hyperbeat",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Morph Bridge",
+      "category": "Bridge",
+      "tvl_usd": 10003466.922178164,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bridge_of_other_chain"
+      ]
+    },
+    {
+      "name": "Monolith Market",
+      "category": "CDP",
+      "tvl_usd": 9928528.809438005,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Origin ARM",
+      "category": "Yield",
+      "tvl_usd": 9844178.790506542,
+      "symbol": "OGN",
+      "parent": "parent#origin-defi",
+      "verdict": "HAS_TOKEN",
+      "token": "OGN",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "OGN"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Reya Perps",
+      "category": "Derivatives",
+      "tvl_usd": 9828330.653842818,
+      "symbol": "-",
+      "parent": "parent#reya",
+      "verdict": "HAS_TOKEN",
+      "token": "REYA",
+      "method": "parent_sibling_symbol",
+      "parent_sibling_symbols": [
+        "REYA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "WEMIX.FI Staking",
+      "category": "Staking Pool",
+      "tvl_usd": 9591479.285951754,
+      "symbol": "-",
+      "parent": "parent#wemix.fi",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Immutable zkEVM",
+      "category": "Chain",
+      "tvl_usd": 9567567.292550426,
+      "symbol": "IMX",
+      "parent": null,
+      "verdict": "HAS_TOKEN",
+      "token": "IMX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Swan DAO",
+      "category": "CDP",
+      "tvl_usd": 9435797.292179506,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "TheDeep",
+      "category": "Liquidity Manager",
+      "tvl_usd": 9415575.236648122,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Kodiak V3",
+      "category": "Dexs",
+      "tvl_usd": 9219138.240201307,
+      "symbol": "KDK",
+      "parent": "parent#kodiak",
+      "verdict": "HAS_TOKEN",
+      "token": "KDK",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "KDK"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Pendle Loop",
+      "category": "Leveraged Farming",
+      "tvl_usd": 9208468.339794543,
+      "symbol": "PENDLE",
+      "parent": "parent#pendle",
+      "verdict": "HAS_TOKEN",
+      "token": "PENDLE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "PENDLE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Binaryx Platform",
+      "category": "RWA",
+      "tvl_usd": 9011304.63128144,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "SuperEarn",
+      "category": "Yield",
+      "tvl_usd": 8899894.896963838,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Chamber Vaults",
+      "category": "Indexes",
+      "tvl_usd": 8856822.531920789,
+      "symbol": "DHT",
+      "parent": "parent#dhedge",
+      "verdict": "HAS_TOKEN",
+      "token": "DHT",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "DHT"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Hydration Lending",
+      "category": "Lending",
+      "tvl_usd": 8851260.612870762,
+      "symbol": "HDX",
+      "parent": null,
+      "verdict": "HAS_TOKEN",
+      "token": "HDX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Hubra Staked SOL",
+      "category": "Liquid Staking",
+      "tvl_usd": 8761822.598651055,
+      "symbol": "-",
+      "parent": "parent#hubra",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "staked_or_wrapped_asset"
+      ]
+    },
+    {
+      "name": "Snuggle",
+      "category": "Liquidity Manager",
+      "tvl_usd": 8756461.275212966,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Spectra V2",
+      "category": "Yield",
+      "tvl_usd": 8737141.732159728,
+      "symbol": "SPECTRA",
+      "parent": "parent#spectra",
+      "verdict": "HAS_TOKEN",
+      "token": "SPECTRA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SPECTRA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Frax Swap",
+      "category": "Dexs",
+      "tvl_usd": 8701888.854544748,
+      "symbol": "FRAX",
+      "parent": "parent#frax-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "FRAX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "FRAX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Temple",
+      "category": "Dexs",
+      "tvl_usd": 8698493.526088051,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "XGLD",
+      "category": "Stablecoin Wrapper",
+      "tvl_usd": 8697714.154622141,
+      "symbol": "UP",
+      "parent": "parent#unitas",
+      "verdict": "HAS_TOKEN",
+      "token": "UP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "UP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Alpaca Finance 2.0",
+      "category": "Lending",
+      "tvl_usd": 8695042.01387334,
+      "symbol": "ALPACA",
+      "parent": "parent#alpaca-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "ALPACA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ALPACA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Syntetika",
+      "category": "Risk Curators",
+      "tvl_usd": 8676813.962400774,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Mellow Restaking",
+      "category": "Liquid Restaking",
+      "tvl_usd": 8621476.60425234,
+      "symbol": "-",
+      "parent": "parent#mellow-protocol",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Bancor V3",
+      "category": "Dexs",
+      "tvl_usd": 8591928.666279033,
+      "symbol": "BNT",
+      "parent": "parent#bancor",
+      "verdict": "HAS_TOKEN",
+      "token": "BNT",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "BNT"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Tessera V",
+      "category": "Dexs",
+      "tvl_usd": 8511462.608909687,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Predict Fun",
+      "category": "Prediction Market",
+      "tvl_usd": 8485467.90533269,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "CatFee Staking Vault",
+      "category": "Staking Pool",
+      "tvl_usd": 8464278.871947858,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Saphyre V3",
+      "category": "Dexs",
+      "tvl_usd": 8367390.502269205,
+      "symbol": "DRG",
+      "parent": "parent#dragon-swap",
+      "verdict": "HAS_TOKEN",
+      "token": "DRG",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "DRG"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Antarctic",
+      "category": "Derivatives",
+      "tvl_usd": 8293824.462653073,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "GrowiHF",
+      "category": "Yield",
+      "tvl_usd": 8291051.168476593,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Merchant Moe Liquidity Book",
+      "category": "Dexs",
+      "tvl_usd": 8240556.894932488,
+      "symbol": "MOE",
+      "parent": "parent#merchant-moe",
+      "verdict": "HAS_TOKEN",
+      "token": "MOE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "MOE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "SharpByte Capital",
+      "category": "Risk Curators",
+      "tvl_usd": 8177564.006032171,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Manifest Trade",
+      "category": "Dexs",
+      "tvl_usd": 8159079.811323809,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Strata Markets",
+      "category": "Yield",
+      "tvl_usd": 8139573.321301084,
+      "symbol": "-",
+      "parent": "parent#strata",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "SparkDEX V4",
+      "category": "Dexs",
+      "tvl_usd": 8077909.631581978,
+      "symbol": "SPRK",
+      "parent": "parent#sparkdex",
+      "verdict": "HAS_TOKEN",
+      "token": "SPRK",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SPRK"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "TAU Labs",
+      "category": "Risk Curators",
+      "tvl_usd": 8050092.765700864,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Icarus CL",
+      "category": "Dexs",
+      "tvl_usd": 7985551.482431029,
+      "symbol": "-",
+      "parent": "parent#icarus",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Chainflip AMM",
+      "category": "Dexs",
+      "tvl_usd": 7938708.396694773,
+      "symbol": "FLIP",
+      "parent": "parent#chainflip",
+      "verdict": "HAS_TOKEN",
+      "token": "FLIP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "FLIP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Qearn",
+      "category": "Staking Pool",
+      "tvl_usd": 7898028.815088357,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Endur",
+      "category": "Liquid Staking",
+      "tvl_usd": 7889708.117932571,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Privacy Pools V1",
+      "category": "Privacy",
+      "tvl_usd": 7797384.743674076,
+      "symbol": "-",
+      "parent": "parent#privacy-pools",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Valantis stHYPE Restaking",
+      "category": "Restaking",
+      "tvl_usd": 7656798.363351648,
+      "symbol": "-",
+      "parent": "parent#valantis",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Set Protocol",
+      "category": "Indexes",
+      "tvl_usd": 7597054.0646485565,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Juicebox V1",
+      "category": "Launchpad",
+      "tvl_usd": 7547566.567159354,
+      "symbol": "JBX",
+      "parent": "parent#juicebox",
+      "verdict": "HAS_TOKEN",
+      "token": "JBX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "JBX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "BULK",
+      "category": "Derivatives",
+      "tvl_usd": 7544048.694690803,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "HyperSwap V3",
+      "category": "Dexs",
+      "tvl_usd": 7452131.562962109,
+      "symbol": "SWAP",
+      "parent": "parent#hyperswap",
+      "verdict": "HAS_TOKEN",
+      "token": "SWAP",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SWAP"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Wildcat Protocol",
+      "category": "Uncollateralized Lending",
+      "tvl_usd": 7444977.997923385,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Hydro LST",
+      "category": "Liquid Staking",
+      "tvl_usd": 7394602.481553541,
+      "symbol": "HDRO",
+      "parent": "parent#hydro-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "HDRO",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "HDRO"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Sceptre Liquid",
+      "category": "Liquid Staking",
+      "tvl_usd": 7379207.74705234,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Tempo Stablecoin Dex",
+      "category": "Dexs",
+      "tvl_usd": 7316907.480969797,
+      "symbol": "-",
+      "parent": "parent#tempo-dex",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Stargate V1",
+      "category": "Cross Chain Bridge",
+      "tvl_usd": 7276901.675100555,
+      "symbol": "STG",
+      "parent": "parent#stargate-finance",
+      "verdict": "HAS_TOKEN",
+      "token": "STG",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "STG"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Joe DEX",
+      "category": "Dexs",
+      "tvl_usd": 7205897.03710147,
+      "symbol": "JOE",
+      "parent": "parent#trader-joe",
+      "verdict": "HAS_TOKEN",
+      "token": "JOE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "JOE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "BulbaSwap V3",
+      "category": "Dexs",
+      "tvl_usd": 7116674.98737816,
+      "symbol": "-",
+      "parent": "parent#bulbaswap",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Byreal",
+      "category": "Dexs",
+      "tvl_usd": 6892856.529139882,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Bifrost Liquid Staking",
+      "category": "Liquid Staking",
+      "tvl_usd": 6649618.339772413,
+      "symbol": "BNC",
+      "parent": "parent#bifrost-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "BNC",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "BNC"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "TurboFlow Perps",
+      "category": "Derivatives",
+      "tvl_usd": 6644381.2494751625,
+      "symbol": "-",
+      "parent": "parent#turboflow",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Fluxion Network",
+      "category": "Dexs",
+      "tvl_usd": 6633301.092916755,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Bluefin Spot",
+      "category": "Dexs",
+      "tvl_usd": 6574990.626042494,
+      "symbol": "BLUE",
+      "parent": "parent#bluefin",
+      "verdict": "HAS_TOKEN",
+      "token": "BLUE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "BLUE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Summer.fi Pro",
+      "category": "CDP Manager",
+      "tvl_usd": 6519792.127142543,
+      "symbol": "SUMR",
+      "parent": "parent#summer.fi",
+      "verdict": "HAS_TOKEN",
+      "token": "SUMR",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SUMR"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Ramses CL V2",
+      "category": "Dexs",
+      "tvl_usd": 6476918.622417986,
+      "symbol": "RAM",
+      "parent": "parent#ramses-exchange-hl",
+      "verdict": "HAS_TOKEN",
+      "token": "RAM",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "RAM"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Abstract",
+      "category": "Chain",
+      "tvl_usd": 6445335.950760364,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Nucleus",
+      "category": "Yield Aggregator",
+      "tvl_usd": 6435440.509544576,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "StableHodl",
+      "category": "Yield",
+      "tvl_usd": 6360183.99367836,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Scorch",
+      "category": "Dexs",
+      "tvl_usd": 6261289.137204278,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Echo Bridge",
+      "category": "Bridge",
+      "tvl_usd": 6174718.0503617795,
+      "symbol": "-",
+      "parent": "parent#echo-protocol",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": [
+        "bridge_of_other_chain"
+      ]
+    },
+    {
+      "name": "Katana DEX",
+      "category": "Dexs",
+      "tvl_usd": 6171317.014413966,
+      "symbol": "-",
+      "parent": "parent#katana-ronin-dex",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Scallop Lend",
+      "category": "Lending",
+      "tvl_usd": 6156599.745309481,
+      "symbol": "SCA",
+      "parent": "parent#scallop",
+      "verdict": "HAS_TOKEN",
+      "token": "SCA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SCA",
+        "scaSUI"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "MUX Perps",
+      "category": "Derivatives",
+      "tvl_usd": 6035443.856813155,
+      "symbol": "MCB",
+      "parent": "parent#mux-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "MCB",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "MCB"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "BEND",
+      "category": "Lending",
+      "tvl_usd": 6029648.5843460085,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Bancor V2.1",
+      "category": "Dexs",
+      "tvl_usd": 6007766.276617881,
+      "symbol": "BNT",
+      "parent": "parent#bancor",
+      "verdict": "HAS_TOKEN",
+      "token": "BNT",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "BNT"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Pharaoh DLMM",
+      "category": "Dexs",
+      "tvl_usd": 5965654.944423618,
+      "symbol": "PHAR",
+      "parent": "parent#pharaoh-exchange",
+      "verdict": "HAS_TOKEN",
+      "token": "PHAR",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "PHAR"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "SyncSwap",
+      "category": "Dexs",
+      "tvl_usd": 5935363.309636294,
+      "symbol": "-",
+      "parent": "parent#syncswap-protocol",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Moonwell Vaults",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 5895176.767116753,
+      "symbol": "WELL",
+      "parent": "parent#moonwell",
+      "verdict": "HAS_TOKEN",
+      "token": "WELL",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "WELL"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "MetalX Swap",
+      "category": "Dexs",
+      "tvl_usd": 5882282.615683503,
+      "symbol": "-",
+      "parent": "parent#metalx",
+      "verdict": "HAS_TOKEN",
+      "token": "LOAN",
+      "method": "parent_sibling_symbol",
+      "parent_sibling_symbols": [
+        "LOAN"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Anthias Labs",
+      "category": "Risk Curators",
+      "tvl_usd": 5881887.534857052,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Granite",
+      "category": "Lending",
+      "tvl_usd": 5798740.495929676,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Solv RWA",
+      "category": "RWA",
+      "tvl_usd": 5785503.85735846,
+      "symbol": "SOLV",
+      "parent": "parent#solv-protocol",
+      "verdict": "HAS_TOKEN",
+      "token": "SOLV",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SOLV"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "ExinPool",
+      "category": "Liquid Staking",
+      "tvl_usd": 5738226,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Solayer Restaking",
+      "category": "Restaking",
+      "tvl_usd": 5623141.729766924,
+      "symbol": "LAYER",
+      "parent": "parent#solayer",
+      "verdict": "HAS_TOKEN",
+      "token": "LAYER",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "LAYER"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Kamui Finance",
+      "category": "RWA",
+      "tvl_usd": 5621050.68157002,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "SUBFROST",
+      "category": "Decentralized BTC",
+      "tvl_usd": 5612975.651462202,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "ApeSwap AMM",
+      "category": "Dexs",
+      "tvl_usd": 5577249.352245725,
+      "symbol": "ABOND",
+      "parent": "parent#apeswap",
+      "verdict": "HAS_TOKEN",
+      "token": "ABOND",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "ABOND"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Mezzanine",
+      "category": "Yield",
+      "tvl_usd": 5476609.14245438,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Vena Finance",
+      "category": "Lending",
+      "tvl_usd": 5465607.162553888,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Origin Dollar",
+      "category": "Yield Aggregator",
+      "tvl_usd": 5428502.121577362,
+      "symbol": "OGN",
+      "parent": "parent#origin-defi",
+      "verdict": "HAS_TOKEN",
+      "token": "OGN",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "OGN"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Aave V1",
+      "category": "Lending",
+      "tvl_usd": 5290964.6516829375,
+      "symbol": "AAVE",
+      "parent": "parent#aave",
+      "verdict": "HAS_TOKEN",
+      "token": "AAVE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "AAVE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "SaucerSwap V1",
+      "category": "Dexs",
+      "tvl_usd": 5202386.967584325,
+      "symbol": "SAUCE",
+      "parent": "parent#saucerswap",
+      "verdict": "HAS_TOKEN",
+      "token": "SAUCE",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SAUCE"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "dYdX V3",
+      "category": "Derivatives",
+      "tvl_usd": 5165473.922733693,
+      "symbol": "DYDX",
+      "parent": "parent#dydx",
+      "verdict": "HAS_TOKEN",
+      "token": "DYDX",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "DYDX",
+        "dYdX"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Prime Staking",
+      "category": "Liquid Staking",
+      "tvl_usd": 5162184.620710132,
+      "symbol": "-",
+      "parent": null,
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "mStable V2",
+      "category": "CDP",
+      "tvl_usd": 5154270.956745765,
+      "symbol": "DHT",
+      "parent": "parent#dhedge",
+      "verdict": "HAS_TOKEN",
+      "token": "DHT",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "DHT"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Loopscale Curation",
+      "category": "Risk Curators",
+      "tvl_usd": 5111077.976736063,
+      "symbol": "-",
+      "parent": "parent#loopscale",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    },
+    {
+      "name": "Spectra MetaVaults Outside V2",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 5057773.076616998,
+      "symbol": "SPECTRA",
+      "parent": "parent#spectra",
+      "verdict": "HAS_TOKEN",
+      "token": "SPECTRA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SPECTRA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Spectra MetaVaults",
+      "category": "Onchain Capital Allocator",
+      "tvl_usd": 5057597.659948857,
+      "symbol": "SPECTRA",
+      "parent": "parent#spectra",
+      "verdict": "HAS_TOKEN",
+      "token": "SPECTRA",
+      "method": "own_symbol",
+      "parent_sibling_symbols": [
+        "SPECTRA"
+      ],
+      "trap_flags": []
+    },
+    {
+      "name": "Templar Precept",
+      "category": "Lending",
+      "tvl_usd": 5009249.862184023,
+      "symbol": "-",
+      "parent": "parent#templar-protocol",
+      "verdict": "CANDIDATE",
+      "token": null,
+      "method": "symbol_dash_no_parent_token",
+      "parent_sibling_symbols": [],
+      "trap_flags": []
+    }
+  ]
+}

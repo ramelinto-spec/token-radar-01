@@ -6,6 +6,32 @@ Hadiah total **$1.325**, juara 1 **$1.000**, 10 besar berbagi sisanya.
 Deadline: **Senin, 14 Des 2026, 18:00 WITA** (10:00 UTC). Hasil: 28 Des 2026.
 Syarat: Node.js 22.18+ dan browser — VM ini Node v24.22.1, terpenuhi.
 
+## Status (Jum 11 Des 2026, ~07:45 WITA) — REBUILD SELESAI
+
+- **Rebuild penuh SELESAI 11 Des 2026** (persetujuan user 10 Des 22:49 WITA,
+  "Ya, rebuild penuh"). Laporan: `rebuild-report-2026-12-11.md`.
+  Snapshot segar 10 Des (9.222 protokol), filter token diulang penuh,
+  model v2 M3 di-fit ulang tapi **beta beku 21 Nov dipertahankan**
+  (re-fit growth berbalik tanda; held-out n=17 tidak membedakan M0–M3).
+- **Board baru**: 212 baris diranking + 11 excluded (10 bertoken + Galaxy
+  cadangan), dashboard offline + dossier + 3 screenshot baru, deterministik
+  (2x run byte-identik). Top 10: Sentora $53,4 jt, Steakhouse $44,0 jt,
+  Defi Saver $39,6 jt (FRAGILE), Veda $32,2 jt, Tydro $31,2 jt,
+  Unit $30,4 jt, Gauntlet $29,0 jt, Liquid Collective $28,7 jt,
+  Polymarket $27,0 jt, Upshift $22,9 jt; OnRe #11 $22,6 jt (TVL manual).
+- **Baru dikeluarkan**: Doppler Finance (XDP) dan Saturn (STRN) — ketahuan
+  lewat mcap snapshot; BitFi Basis (BFI, Kraken 20 Nov), 3Jane Lending
+  (USD3/JANE), Lofty (token properti) — ketahuan lewat verifikasi manual.
+  Galaxy Curation ditahan di cadangan (induk listed), tidak naik ke #10.
+- **Baru diverifikasi**: Stellar DeFi Hub tokenless tapi FRAGILE (#13,
+  TVL berayun $53–93 jt), Figure Markets tokenless, R25 + stHYPE
+  dipertahankan dengan caveat receipt-token. Curvance dibiarkan
+  candidate_unverified (CVE belum terkonfirmasi diperdagangkan).
+- **Yang masih menghalangi submit** (deadline 14 Des 18:00 WITA): username
+  GitHub pengguna belum ada. Cek ulang Defi Saver terjadwal 12 Des 09:00
+  WITA; board dibekukan 13 Des. API key make.fun habis 19 Des 2026
+  (perbarui sebelum klaim; hasil 28 Des).
+
 ## Status (Sel 25 Nov 2026, ~18:38–19:00 WITA) — BOARD SELESAI DIBANGUN
 
 - **Keputusan pengguna 25 Nov 18:37 WITA: "Bangun board sekarang tanpa kit".**

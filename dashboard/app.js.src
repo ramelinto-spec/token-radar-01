@@ -83,7 +83,7 @@ function openDetail(name) {
   if (!r) return;
   const p = r.farm_plan;
   const warn = [];
-  if (r.flags.includes("fragile_growth")) warn.push("<strong>Fragile rank:</strong> this rank rests on a single extreme change_7d value (+293%, clipped to +100%). Without it the value is ~$24M, not ~$47M.");
+  if (r.flags.includes("fragile_growth")) warn.push("<strong>Fragile rank:</strong> this rank rests on a single extreme change_7d value (clipped to +100%). A large part of the implied value comes from the growth term, not from size — if TVL falls back, the rank falls with it.");
   if (r.flags.includes("receipt_token")) warn.push("<strong>Receipt token:</strong> the protocol issues a traded receipt token (e.g. LsETH / tsTON / ONyc) and has no governance token of its own. The thesis is a future governance token.");
   if (r.flags.includes("no_issuer")) warn.push("<strong>No issuer:</strong> this is a protocol/rail with no company behind it, so a token launch is structurally implausible.");
   if (r.flags.includes("firm_not_protocol")) warn.push("<strong>Investment firm:</strong> not a protocol. Farm its curated vaults, not a token.");
@@ -96,7 +96,7 @@ function openDetail(name) {
     + "<dt>Rank</dt><dd>#" + r.rank + " of " + BOARD.rows.length + "</dd>"
     + "<dt>Category</dt><dd>" + esc(r.category) + "</dd>"
     + "<dt>Chains</dt><dd>" + esc(r.chains.join(", ")) + "</dd>"
-    + "<dt>TVL</dt><dd>" + fmtUSD(r.tvl_usd) + " (21 Nov 2026)</dd>"
+    + "<dt>TVL</dt><dd>" + fmtUSD(r.tvl_usd) + " (10 Dec 2026" + (r.manual_tvl ? ", manual TVL — see verification note" : "") + ")</dd>"
     + "<dt>Implied value (v2)</dt><dd>" + fmtUSD(r.implied_value_usd) + " (" + (r.implied_multiple * 100).toFixed(1) + "% of TVL)</dd>"
     + "<dt>Sandbox implied</dt><dd>" + fmtUSD(sandboxImplied(r)) + "</dd>"
     + "<dt>7d change</dt><dd>" + fmtPct(r.change_7d_pct) + "</dd>"
@@ -136,7 +136,7 @@ function renderMeta() {
   const c = BOARD.census, m = BOARD.meta;
   $("meta-line").textContent = "Snapshot " + m.snapshot_date + " · " + c.snapshot_tvl_ge_5m + " protocols with TVL ≥ $5M · model " + m.model.name + " (held-out median error 2.00×, n=18) · built " + m.build_date + " without the kit";
   const steps = [
-    [c.snapshot_tvl_ge_5m, "TVL ≥ $5M (21 Nov snapshot)"],
+    [c.snapshot_tvl_ge_5m, "TVL ≥ $5M (10 Dec snapshot)"],
     [c.universe_rows, "draft universe rows"],
     [c.has_token_filter, "already have a token"],
     [c.candidates, "candidates left"],

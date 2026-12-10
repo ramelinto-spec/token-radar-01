@@ -1,85 +1,129 @@
 {
-  "build_date": "2026-11-25",
+  "build_date": "2026-12-11",
   "built_without_kit": true,
   "census": {
-    "accounted": 237,
-    "candidates": 259,
-    "clean_candidates": 237,
-    "excluded_manual": 7,
-    "has_token_filter": 248,
-    "ranked": 230,
-    "snapshot_tvl_ge_5m": 720,
-    "trap_flagged_candidates": 22,
-    "universe_rows": 507
+    "accounted": 223,
+    "candidates": 243,
+    "clean_candidates": 222,
+    "excluded_manual": 11,
+    "has_token_filter": 237,
+    "ranked": 212,
+    "snapshot_tvl_ge_5m": 682,
+    "trap_flagged_candidates": 21,
+    "universe_rows": 480
   },
   "competition": "token-radar-01",
   "limitations": [
     "Held-out test is only n=18: small differences between model variants are noisy.",
-    "change_7d is a 7-day TVL move in a down week (fitted median -14%) — a noisy growth proxy, not a growth rate.",
-    "listedAt is a listing date, not a launch date; 8/237 candidates lack it and were imputed at the median age (2.87 years).",
-    "Risk Curators (33 clean candidates, incl. the top 3 by TVL) have only 1 traded comp (Api3, ratio 2.59, an oracle, not a curator); Onchain Capital Allocator has only 2 comps (Concrete 0.024, Grove 0.006). Top-of-board implied values are therefore weakly anchored to same-category comps.",
-    "Tydro's #3 rank rests on a single extreme change_7d value (+293%, clipped to +100%); without it the value is ~$24M. Flagged fragile_growth.",
-    "Revenue is dated 24 Nov vs snapshot 21 Nov (3-day lag); the direct /overview/revenue endpoint returned HTTP 500 on 24 Nov, so the overview ?dataType=dailyRevenue feed was used.",
-    "Only the top 20 clean candidates by implied value (plus 3 named extras) were manually verified on 25 Nov 2026; the remaining ~210 ranked rows are candidate_unverified — model rank only.",
+    "change_7d is a 7-day TVL move — a noisy growth proxy, not a growth rate. Defi Saver's #3 rank rests on a +93.34% change_7d surge; if its TVL falls back to ~$210-235M, its implied value drops to ~$13M. Stellar DeFi Hub's #16 rank rests on a +151.85% spike off a ~$53M base that is already partly reversing. Both are flagged fragile_growth.",
+    "listedAt is a listing date, not a launch date; 7/222 candidates lack it and were imputed at the median age (2.87 years).",
+    "Risk Curators (29 clean candidates, incl. the top 2 by TVL) have only 1 traded comp (Api3, ratio 2.59, an oracle, not a curator); Onchain Capital Allocator has only 3 comps (Concrete 0.030, Grove 0.005, Enzyme 0.047). Top-of-board implied values are therefore weakly anchored to same-category comps.",
+    "The frozen 21 Nov beta was retained over the 10 Dec re-fit (see methodology/value_model). If the re-fit betas had been applied, Defi Saver would be ~$16.1M instead of ~$39.6M and Galaxy ~$11.5M instead of ~$26.6M — the board's growth-driven ranks are sensitive to which fit is used, and the choice is documented, not hidden.",
+    "Revenue is dated 24 Nov vs snapshot 10 Dec (16-day lag); the direct /overview/revenue endpoint returned HTTP 500 on 24 Nov, so the overview ?dataType=dailyRevenue feed was used.",
+    "Only the top 30 clean candidates by implied value were manually verified on 11 Dec 2026 (carrying earlier verdicts); the remaining ~190 ranked rows are candidate_unverified — model rank only.",
+    "OnRe's TVL is manual ($279M, AlphaGrowth 7 Dec) because DefiLlama reports it as null; its change_7d is null so the growth term is 0. If DefiLlama resumes reporting at a very different TVL, OnRe's rank moves.",
+    "BitFi Basis (BFI, launched on Kraken 20 Nov) was caught only by manual verification — DefiLlama still shows no mcap for it. Other rows may have launched tokens that neither the snapshot nor the manual checks caught.",
     "Farm-plan gas figures are Nov 2026 chain-average estimates; APY, fees and airdrop values are not invented and remain unknown.",
     "The kit was not used: the dashboard is built from scratch, so it does not include the kit's vendor/makefun-board.ts component.",
-    "Snapshot is dated 21 Nov 2026; TVL moves daily, so the ranking is a snapshot, not a live feed."
+    "Snapshot is dated 10 Dec 2026; TVL moves daily, so the ranking is a snapshot, not a live feed."
   ],
   "manual_verification": {
-    "date": "2026-11-25",
+    "date": "2026-12-11",
     "excluded": [
-      {
-        "name": "Function FBTC",
-        "reason": "The row IS a traded wrapped-BTC token: FBTC (ticker IFBTC on CoinDesk to avoid confusion) is issued by Function (ex-Ignition), 1:1 BTC-backed, ERC-20, mcap ~$32M. No separate protocol token to launch.",
-        "source": "https://www.coindesk.com/price/ifbtc",
-        "token": "FBTC (IFBTC)"
-      },
       {
         "name": "RocketSwap Anubis V2",
         "reason": "Brand token RCKT exists (Base ERC-20 0x6653dd4b92a0e5bf8ae570a98906d9d6fd2eec09, ~56k holders, previously listed on Poloniex). The Anubis deployment shares the RocketSwap brand and the profile names RCKT as its native token. Ambiguity noted: the Anubis deployment's own token link is not fully proven, but the brand token is real, so the row is excluded rather than ranked.",
         "source": "https://cryptoindustry.com/companies/rocketswap",
+        "status": "excluded_has_token",
         "token": "RCKT"
+      },
+      {
+        "name": "Function FBTC",
+        "reason": "The row IS a traded wrapped-BTC token: FBTC (ticker IFBTC on CoinDesk to avoid confusion) is issued by Function (ex-Ignition), 1:1 BTC-backed, ERC-20, mcap ~$32M. No separate protocol token to launch.",
+        "source": "https://www.coindesk.com/price/ifbtc",
+        "status": "excluded_has_token",
+        "token": "FBTC (IFBTC)"
+      },
+      {
+        "name": "Galaxy Curation",
+        "reason": "No native crypto token (DefiLlama mcap null, symbol '-'; SkyBitcoins 'Token: None listed'; CryptoCoinBeat: vault-curation arm of Galaxy Digital, no token mentioned). HELD IN RESERVE, not promoted to the top 10: parent Galaxy Digital is Nasdaq-listed (GLXY); the same listed-parent logic excludes Forward Industries SOL. Its +156.32% change_7d likely reflects DefiLlama newly counting the Stable chain, not new deposits (see manual-verification-2026-12-08.md). Frozen-model implied $26.6M would rank #10 raw; the effective #10 is Upshift.",
+        "source": "https://skybitcoins.com/dapp/galaxy-curation and analysis/manual-verification-2026-12-08.md",
+        "status": "excluded_listed_parent_reserve",
+        "token": "GLXY (listed parent equity — reserve, not a protocol token)"
       },
       {
         "name": "Bittensor dTAO",
         "reason": "TAO is the native currency of Bittensor, trading on Binance (~$176, mcap $2.22B, 21M cap). dTAO subnet alpha tokens trade against TAO in on-chain AMMs. The row is the DEX/AMM for those already-traded tokens.",
         "source": "https://bittensor.ai/learn/tao-and-dtao",
+        "status": "excluded_has_token",
         "token": "TAO (+ dTAO alpha tokens)"
-      },
-      {
-        "name": "Forward Industries SOL",
-        "reason": "Not a crypto protocol: NASDAQ-listed public company (FWDI, ~$3.39, mcap ~$276M), a SOL treasury company holding ~8.7M SOL. Its equity already trades, tokenized shares (FWDIB, bStocks) exist, and it announced plans to tokenize shares via Superstate. No protocol token launch thesis.",
-        "source": "https://www.marketbeat.com/stocks/NASDAQ/FWDI/",
-        "token": "FWDI equity (+ FWDIB tokenized shares)"
-      },
-      {
-        "name": "GTBTC",
-        "reason": "GTBTC is Gate's 1:1 BTC staking receipt token; it trades (mcap ~$208M, ranked #161). The row IS the token, issued by a centralized exchange.",
-        "source": "https://dappsatlas.com/dapp/gtbtc",
-        "token": "GTBTC"
       },
       {
         "name": "Nexus BTC",
         "reason": "DefiLlama: 'NexusBTC is a wrapped Bitcoin token designed to facilitate cross-chain transactions.' The row IS the token.",
         "source": "https://defillama.com/protocol/nexus-btc",
+        "status": "excluded_has_token",
         "token": "NexusBTC (wrapped BTC)"
+      },
+      {
+        "name": "BitFi Basis",
+        "reason": "BFI, BitFi's governance/utility token, launched and began trading on Kraken on 20 Nov 2026 (ERC-20, 1B max supply, 145M day-one float, public sale $0.05). DefiLlama still shows mcap null for the row, so the filter missed it — same pattern as Doppler Finance (XDP) and Saturn (STRN), which the filter caught only because their mcap is now populated. bfUSD/bfBTC are yield-bearing receipt tokens on top of the now-tokenized protocol.",
+        "source": "https://clearcoindaily.com/bitfi-bfi-token-launch-risk-analysis",
+        "status": "excluded_has_token",
+        "token": "BFI"
+      },
+      {
+        "name": "GTBTC",
+        "reason": "GTBTC is Gate's 1:1 BTC staking receipt token; it trades (mcap ~$208M, ranked #161). The row IS the token, issued by a centralized exchange.",
+        "source": "https://dappsatlas.com/dapp/gtbtc",
+        "status": "excluded_has_token",
+        "token": "GTBTC"
       },
       {
         "name": "Hive Protocol",
         "reason": "The row is the Hive chain itself (category Chain). HIVE is the chain's native token and already trades (~$0.098, mcap ~$49.6M). No new token to launch.",
         "source": "https://www.bitget.com/price/hive/what-is",
+        "status": "excluded_has_token",
         "token": "HIVE"
+      },
+      {
+        "name": "3Jane Lending",
+        "reason": "The row IS a traded token product: USD3 is a yield-bearing ERC-4626 vault token (mcap ~$112M, CoinGecko ranked #214, 94.5M in circulation, trades on Curve/Uniswap) and the JANE incentive/governance token also exists (CoinGecko 'Jane': JANE used for liquidity-mining incentives). USD3 suffered a redemption run in late Nov 2026 (cash ran out 22 Nov, per Bitquery). No pre-token thesis remains.",
+        "source": "https://bitquery.io/investigations/3jane-usd3-one-borrower and https://www.coingecko.com/en/coins/jane",
+        "status": "excluded_has_token",
+        "token": "USD3 (+ JANE)"
+      },
+      {
+        "name": "Lofty",
+        "reason": "The row's value is already tokenized: each property is split into $50 Algorand ASA tokens representing fractional LLC membership, trading on Lofty's secondary marketplace (plus PMM/liquidity pools). There is no separate pre-token protocol to launch a token for — the product IS traded fractional tokens. Same substance as the GTBTC / Function FBTC exclusions. Lofty AI, Inc. itself is a private proptech company (Y Combinator S19).",
+        "source": "https://investalternative.com/reviews/lofty-review and https://www.canhav.co/networks/lofty-ai?tab=research",
+        "status": "excluded_has_token",
+        "token": "per-property ASA tokens"
+      },
+      {
+        "name": "Forward Industries SOL",
+        "reason": "Not a crypto protocol: NASDAQ-listed public company (FWDI, ~$3.39, mcap ~$276M), a SOL treasury company holding ~8.7M SOL. Its equity already trades, tokenized shares (FWDIB, bStocks) exist, and it announced plans to tokenize shares via Superstate. No protocol token launch thesis.",
+        "source": "https://www.marketbeat.com/stocks/NASDAQ/FWDI/",
+        "status": "excluded_has_token",
+        "token": "FWDI equity (+ FWDIB tokenized shares)"
       }
     ],
-    "method": "Web search per protocol (browser.search), sources recorded per row.",
+    "method": "Web search per protocol (browser.search), sources recorded per row. Carries the 25 Nov 2026 and 8 Dec 2026 verdicts; top 30 clean candidates by implied value re-checked on 11 Dec 2026.",
+    "not_verified_note": {
+      "Curvance": "CVE tokenomics are documented (Bitrue: CVE is the native governance/incentive token, TGE allocations) but no live trading venue or CoinGecko listing for Curvance CVE could be confirmed on 11 Dec 2026 (search results were polluted by Cenovus Energy stock and an unrelated Base memecoin). Left candidate_unverified — NOT excluded on unconfirmed evidence."
+    },
     "receipt_token_kept": [
       "Liquid Collective",
       "OnRe",
-      "Tonstakers LSD"
+      "R25",
+      "Tonstakers LSD",
+      "stHYPE"
     ],
-    "rule": "A row is EXCLUDED (has_token) when the row's name is itself a traded token/wrapped asset, its parent chain/protocol has a traded native token that is the row itself, or it is a listed public company whose equity/tokenized shares already trade. A row is KEPT with a receipt_token caveat when the protocol issues a liquid-staking / yield-bearing receipt token (LsETH, tsTON, ONyc) but has no governance token of its own: the token-launch thesis is a future governance token (LDO/RPL precedent). Rows with no token at all are verified_tokenless.",
+    "rule": "A row is EXCLUDED (has_token) when the row's name is itself a traded token/wrapped asset, its parent chain/protocol has a traded native token that is the row itself, or it is a listed public company whose equity/tokenized shares already trade. A row is KEPT with a receipt_token caveat when the protocol issues a liquid-staking / yield-bearing receipt token (LsETH, tsTON, ONyc, rcUSD, stHYPE) but has no governance token of its own: the token-launch thesis is a future governance token (LDO/RPL precedent). Rows with no token at all are verified_tokenless. Galaxy Curation is neither: it has no token, but it is held in RESERVE (not promoted to the top 10) because its parent is a Nasdaq-listed company — the same logic that excludes Forward Industries SOL.",
     "verified_tokenless": [
       "CIAN Yield Layer",
+      "Defi Saver Asset Management",
+      "Figure Markets Exchange",
       "Gauntlet",
       "Lightning Network",
       "Nonce Capital",
@@ -87,6 +131,7 @@
       "RockawayX",
       "Sentora Curator",
       "Steakhouse Financial",
+      "Stellar DeFi Hub",
       "Symbiotic",
       "Tydro",
       "Unit",
@@ -96,23 +141,27 @@
   },
   "methodology": {
     "farm_plans": "One costed plan per ranked row, generated by rule from category + primary chain: steps, estimated gas (Nov 2026 chain averages), standard $5,000 test capital, 5% p.a. opportunity cost over 6 months ($125), break-even airdrop value = gas + $125, and a farm / thin / skip verdict. No fee, APY or airdrop value is invented.",
-    "ranking": "Ranked by implied value (v2) descending. 7 rows were manually excluded after web verification (see excluded list) and are listed separately, not ranked. The ranked list has 230 rows; 230 + 7 = 237 clean candidates accounted for.",
-    "revenue_check_v3": "Revenue 30d (DefiLlama overview, 24 Nov 2026, 2,928 protocols) was tried in v3: M4 +log revenue 2.13x, M5 +log revenue + has_revenue 2.09x, M6 indicator only 2.26x — all worse than v2 M3 (2.00x). Top-25 v3 is identical to top-25 v2. Revenue is still shown per row where available (110/237 clean candidates have revenue 30d > 0).",
-    "snapshot": "DefiLlama protocols snapshot dated 21 Nov 2026 (9,086 protocols; 720 with TVL >= $5M). The 14 Nov snapshot had 758 — the universe moves daily, so every figure is dated.",
-    "token_mapping": "Symbol + parent filter over the 507-row draft universe: a row is HAS_TOKEN when its own symbol is a traded token or a sibling under the same parentProtocol has one. 248 rows excluded as tokenized, 259 candidates left, 0 ambiguous. The method reproduces 38/38 manually verified verdicts from 22 Nov 2026.",
-    "trap_flags": "22 of the 259 candidates carry a trap flag (name is itself a known token/stablecoin, staked/wrapped asset, or a bridge of another chain) and are removed before ranking: they account for $28,834M of the $50,790M candidate TVL — more than half of the raw candidate TVL is already-traded assets.",
-    "value_model": "v2 M3: log-log OLS fitted on 91 traded tokens (TVL >= $5M, mcap > 0, no CEX / Canonical Bridge / Bridge, no ratio outliers). Features: log10(TVL), change_7d as a fraction clipped to [-60%, +100%], log10(age_years + 0.25) from listedAt (median 2.874y imputed where missing), log10(chain count). Full-fit beta [2.9305, 0.5202, 0.2289, 0.1335, -0.1566]. Held-out (train 73 / test 18, every 5th row by name): median factor error 2.00x, 50.0% within 2x, 66.7% within 5x. Growth and maturity did not help (M1 2.54x, M2 2.51x vs M0 2.50x); breadth helped a little (M3 2.00x)."
+    "galaxy_reserve": "Galaxy Curation has no native crypto token, but its parent Galaxy Digital is Nasdaq-listed (GLXY). It is held in reserve and NOT promoted to the top 10 — the same listed-parent logic that excludes Forward Industries SOL. Its frozen-model implied value ($26.6M) would rank #10 raw; the effective #10 is Upshift. Its +156.32% change_7d likely reflects DefiLlama newly counting the Stable chain.",
+    "onre_manual_tvl": "OnRe's DefiLlama TVL series stopped on 17 Nov 2026 ($295.6M). Manual TVL $279M from AlphaGrowth (7 Dec 2026, $278.64M), corroborated by DefiLlama RWA onchain AUM $277.57M. change_7d is null, so the growth term is 0. Implied value ~$22.6M (frozen beta), effectively #11.",
+    "ranking": "Ranked by implied value (frozen v2 M3 beta on fresh 10 Dec inputs) descending. 10 rows were manually excluded as already tokenized after web verification, plus Galaxy Curation held in reserve (listed parent — not promoted to the top 10); all 11 are listed separately, not ranked. OnRe is included with a manual TVL of $279M (AlphaGrowth 7 Dec 2026) because DefiLlama reports its TVL as null. The ranked list has 212 rows; 212 + 11 = 223 rows accounted for (222 clean candidates + OnRe manual).",
+    "revenue_check_v3": "Revenue 30d (DefiLlama overview, 24 Nov 2026, 2,928 protocols) was tried in v3: M4 +log revenue 2.13x, M5 +log revenue + has_revenue 2.09x, M6 indicator only 2.26x — all worse than v2 M3 (2.00x). Top-25 v3 is identical to top-25 v2. Revenue is still shown per row where available (revenue file is 24 Nov, 16 days older than this snapshot).",
+    "snapshot": "DefiLlama protocols snapshot dated 10 Dec 2026 (9,222 protocols; 682 with TVL >= $5M). The 21 Nov snapshot had 9,086 protocols / 720 with TVL >= $5M — the universe moves daily, so every figure is dated. This board is a rebuild of the 25 Nov 2026 board (snapshot 21 Nov) on the fresh snapshot.",
+    "token_mapping": "Symbol + parent filter over the 480-row draft universe: a row is HAS_TOKEN when its own symbol is a traded token or a sibling under the same parentProtocol has one. 237 rows excluded as tokenized, 243 candidates left, 0 ambiguous. The method reproduces 36/38 manually verified verdicts from 22 Nov 2026 (the other two left the universe: Balancer V3 fell below $5M TVL; marginfi LST left the snapshot). Two names that were clean candidates on 21 Nov are now HAS_TOKEN in the fresh snapshot: Doppler Finance (XDP, mcap $12.8M) and Saturn (STRN, mcap $14.3M).",
+    "trap_flags": "21 of the 243 candidates carry a trap flag (name is itself a known token/stablecoin, staked/wrapped asset, or a bridge of another chain) and are removed before ranking: they account for $23,805M of the $44,088M candidate TVL — more than half of the raw candidate TVL is already-traded assets.",
+    "value_model": "v2 M3: log-log OLS fitted on 91 traded tokens on 21 Nov 2026 (TVL >= $5M, mcap > 0, no CEX / Canonical Bridge / Bridge, no ratio outliers). Features: log10(TVL), change_7d as a fraction clipped to [-60%, +100%], log10(age_years + 0.25) from listedAt (median 2.874y imputed where missing), log10(chain count). Full-fit beta [2.9305, 0.5202, 0.2289, 0.1335, -0.1566]. Held-out (train 73 / test 18, every 5th row by name): median factor error 2.00x, 50.0% within 2x, 66.7% within 5x. Growth and maturity did not help (M1 2.54x, M2 2.51x vs M0 2.50x); breadth helped a little (M3 2.00x). RE-FIT 11 Dec 2026: the model was re-fit on the 10 Dec snapshot (fitted n=87, median age 2.695y), but its betas were NOT applied — its held-out test (n=17) could not distinguish M0-M3 (2.54-2.87x) and the growth coefficient flipped sign (+0.2289 -> -0.1487), i.e. coefficient instability on a small fitted set, not a real signal. The frozen 21 Nov beta is retained for this rebuild; the re-fit is fully recorded in analysis/implied-value-model-v2-2026-12-11.json."
   },
   "provenance": {
     "dashboard": "dashboard/index.html + dashboard/app.js + dashboard/app.css (static, no network, no CDN, no external fonts/images; board data embedded inline in app.js).",
-    "generator": "build_board.py",
-    "generator_sha256": "339e9eb77d60e059fbf6e34fab8bfa67c140aee37aa36caafee329c628c0cc10",
+    "generator": "build_board_2026_12_11.py",
+    "generator_sha256": "ecf4396e222d73a69a2afa7e41216bf0b8f7299a8ed587f4e3b27728ff963927",
     "inputs": [
-      "data/protocols-2026-11-21.json",
-      "analysis/token-mapping-full-filter-2026-11-22.json",
+      "data/protocols-2026-12-10.json",
+      "analysis/token-mapping-full-filter-2026-12-11.json",
+      "analysis/implied-value-model-2026-12-11.json",
+      "analysis/implied-value-model-v2-2026-12-11.json",
       "analysis/implied-value-model-v2-2026-11-23.json",
       "analysis/implied-value-model-v3-2026-11-24.json",
-      "analysis/manual-verification-2026-11-25.json",
+      "analysis/manual-verification-2026-12-11.json",
       "data/revenue-overview-2026-11-24.json"
     ],
     "outputs": [
@@ -120,7 +169,7 @@
       "dashboard/app.js",
       "dossier.json"
     ],
-    "reproducibility": "Re-running build_board.py twice produces byte-identical board.json, dashboard/app.js and dossier.json (fixed build date, sorted keys, rounded floats).",
+    "reproducibility": "Re-running build_board_2026_12_11.py twice produces byte-identical board.json, dashboard/app.js and dossier.json (fixed build date, sorted keys, rounded floats).",
     "screenshots": "screenshots/1-board.png, 2-detail.png, 3-filtered.png (headless Chromium, /opt/meta-chromium/chrome)."
   },
   "title": "Token Launch Radar — build dossier",
@@ -128,92 +177,92 @@
     {
       "category": "Risk Curators",
       "farm_verdict": "farm",
-      "implied_value_usd": 54278215,
+      "implied_value_usd": 53407717,
       "name": "Sentora Curator",
       "rank": 1,
       "token_status": "verified_tokenless",
-      "tvl_usd": 2565803579.95
+      "tvl_usd": 2548007873.25
     },
     {
       "category": "Risk Curators",
       "farm_verdict": "farm",
-      "implied_value_usd": 47710479,
+      "implied_value_usd": 43979459,
       "name": "Steakhouse Financial",
       "rank": 2,
       "token_status": "verified_tokenless",
-      "tvl_usd": 2556702320.1
+      "tvl_usd": 2174822172.86
+    },
+    {
+      "category": "CDP Manager",
+      "farm_verdict": "farm",
+      "implied_value_usd": 39617430,
+      "name": "Defi Saver Asset Management",
+      "rank": 3,
+      "token_status": "verified_tokenless",
+      "tvl_usd": 412911516.93
+    },
+    {
+      "category": "Onchain Capital Allocator",
+      "farm_verdict": "farm",
+      "implied_value_usd": 32246723,
+      "name": "Veda",
+      "rank": 4,
+      "token_status": "verified_tokenless",
+      "tvl_usd": 1252290242.59
     },
     {
       "category": "Lending",
       "farm_verdict": "farm",
-      "implied_value_usd": 46827392,
+      "implied_value_usd": 31201558,
       "name": "Tydro",
-      "rank": 3,
-      "token_status": "verified_tokenless",
-      "tvl_usd": 434447095.52
-    },
-    {
-      "category": "Onchain Capital Allocator",
-      "farm_verdict": "farm",
-      "implied_value_usd": 32858676,
-      "name": "Veda",
-      "rank": 4,
-      "token_status": "verified_tokenless",
-      "tvl_usd": 1350542787.06
-    },
-    {
-      "category": "Risk Curators",
-      "farm_verdict": "farm",
-      "implied_value_usd": 32488263,
-      "name": "Gauntlet",
       "rank": 5,
       "token_status": "verified_tokenless",
-      "tvl_usd": 1398403687.11
-    },
-    {
-      "category": "Liquid Staking",
-      "farm_verdict": "thin",
-      "implied_value_usd": 28916172,
-      "name": "Liquid Collective",
-      "rank": 6,
-      "token_status": "candidate_receipt_token",
-      "tvl_usd": 440898119.44
+      "tvl_usd": 539275043.7
     },
     {
       "category": "Bridge",
       "farm_verdict": "farm",
-      "implied_value_usd": 28038304,
+      "implied_value_usd": 30395398,
       "name": "Unit",
+      "rank": 6,
+      "token_status": "verified_tokenless",
+      "tvl_usd": 850039577.26
+    },
+    {
+      "category": "Risk Curators",
+      "farm_verdict": "farm",
+      "implied_value_usd": 28969796,
+      "name": "Gauntlet",
       "rank": 7,
       "token_status": "verified_tokenless",
-      "tvl_usd": 796163363.92
+      "tvl_usd": 1208967612.48
+    },
+    {
+      "category": "Liquid Staking",
+      "farm_verdict": "thin",
+      "implied_value_usd": 28727733,
+      "name": "Liquid Collective",
+      "rank": 8,
+      "token_status": "candidate_receipt_token",
+      "tvl_usd": 405763399.0
     },
     {
       "category": "Prediction Market",
       "farm_verdict": "farm",
-      "implied_value_usd": 27758829,
+      "implied_value_usd": 27034812,
       "name": "Polymarket International",
-      "rank": 8,
-      "token_status": "verified_tokenless",
-      "tvl_usd": 314630094.89
-    },
-    {
-      "category": "RWA",
-      "farm_verdict": "thin",
-      "implied_value_usd": 22064296,
-      "name": "OnRe",
       "rank": 9,
-      "token_status": "candidate_receipt_token",
-      "tvl_usd": 288184222.39
+      "token_status": "verified_tokenless",
+      "tvl_usd": 297938655.24
     },
     {
       "category": "Onchain Capital Allocator",
       "farm_verdict": "farm",
-      "implied_value_usd": 19568671,
+      "implied_value_usd": 22884605,
       "name": "Upshift",
       "rank": 10,
       "token_status": "verified_tokenless",
-      "tvl_usd": 469755466.12
+      "tvl_usd": 550689470.04
     }
   ]
 }
