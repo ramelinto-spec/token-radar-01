@@ -19,3 +19,10 @@ out/
 # OS / editor
 .DS_Store
 *~
+
+# Output yang digenerate main.ts (ditulis ke /output saat grading;
+# salinan lokal tidak di-commit) + JSON analisis hasil script.
+board.json
+data.js
+dossier.json
+analysis/*.json
