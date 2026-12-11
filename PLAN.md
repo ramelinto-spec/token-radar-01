@@ -6,6 +6,27 @@ Hadiah total **$1.325**, juara 1 **$1.000**, 10 besar berbagi sisanya.
 Deadline: **Senin, 14 Des 2026, 18:00 WITA** (10:00 UTC). Hasil: 28 Des 2026.
 Syarat: Node.js 22.18+ dan browser — VM ini Node v24.22.1, terpenuhi.
 
+## Status (Jum 11 Des 2026, ~22:45 WITA) — SIAP SUBMIT, MENUNGGU PUSH
+
+- Username GitHub terkonfirmasi: **ramelinto-spec**; repo publik
+  https://github.com/ramelinto-spec/token-radar-01 dibuat. SSH push terblokir
+  proxy egress VM; push lewat HTTPS (gh CLI device flow, persetujuan user).
+- User menyetujui pemakaian kit resmi untuk bundle + submit (11 Des 22:37 WITA).
+  Kit diekstrak di luar repo (`~/workspace/makefun/kit-unpacked/`), semua hash
+  file cocok dengan kit.json.
+- `main.ts` ditulis: port pipeline (filter + overlay verifikasi manual +
+  model v2 M3 beta beku + farm plan) ke format snapshot sealed
+  (2026-11-14, 758 protokol, watchlist 40). Hasil: 251 baris, watchlist
+  40/40, 8 baris off-watchlist disisihkan, 7 baris watchlist bertoken
+  ditandai skip. Deterministik (2 run byte-identik), tanpa network.
+- Dashboard membaca `../data.js` (data keluar dari app.js; source 24 KB),
+  screenshot diambil ulang dari board sealed, README memakai badge make.fun,
+  `.makefun/owner.json` ditambahkan, data mentah besar + referensi kompetitor
+  dikeluarkan dari repo.
+- Berikutnya: push → bundle transkrip (kit CLI) → check → submit sebelum
+  Senin 14 Des 2026 18:00 WITA. GitHub About (website make.fun + topic
+  makefun) harus diset sebelum submit.
+
 ## Status (Jum 11 Des 2026, ~07:45 WITA) — REBUILD SELESAI
 
 - **Rebuild penuh SELESAI 11 Des 2026** (persetujuan user 10 Des 22:49 WITA,

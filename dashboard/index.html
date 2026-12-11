@@ -16,12 +16,12 @@
 <section id="census" class="card">
   <h2>Census — every protocol accounted for</h2>
   <div id="census-grid" class="funnel"></div>
-  <p class="note">Snapshot dated <strong>10 Dec 2026</strong>. TVL moves daily; this board is a dated snapshot, not a live feed. Built <strong>without the kit</strong> (kit tarball unverified, never extracted). This is a rebuild of the 25 Nov 2026 board on a fresh snapshot — see dossier.json for what changed.</p>
+  <p class="note" id="snapshot-note"></p>
 </section>
 
 <section id="sandbox" class="card">
   <h2>Model sandbox</h2>
-  <p>Recompute implied value with the fitted M3 model. Default sliders reproduce the board's implied values.</p>
+  <p>Recompute implied value with the fitted M3 model. Default sliders reproduce the board's implied values exactly — the sandbox formula is the same arithmetic main.ts runs.</p>
   <div class="sliders">
     <label>Size exponent &times;<span id="v-size">1.00</span>
       <input type="range" id="s-size" min="0.5" max="1.5" step="0.05" value="1"></label>
@@ -40,10 +40,13 @@
     <input type="search" id="q" placeholder="Search protocol name…" aria-label="Search protocol name">
     <select id="f-category" aria-label="Filter by category"><option value="">All categories</option></select>
     <select id="f-status" aria-label="Filter by token status">
-      <option value="">All statuses</option>
+      <option value="pre-token" selected>Pre-token only (default)</option>
+      <option value="all">All statuses</option>
       <option value="verified_tokenless">Verified tokenless</option>
       <option value="candidate_receipt_token">Receipt token issued</option>
       <option value="candidate_unverified">Unverified candidate</option>
+      <option value="excluded_has_token">Token already trades (set aside)</option>
+      <option value="excluded_listed_parent_reserve">Listed parent (reserve)</option>
     </select>
     <select id="f-sort" aria-label="Sort by">
       <option value="rank">Sort: rank</option>
@@ -68,8 +71,8 @@
 </main>
 
 <section id="excluded" class="card">
-  <h2>Excluded after manual verification (11)</h2>
-  <p>These rows were in the clean set but turned out to already have a token, or not to be protocols at all — plus one row held in reserve because its parent is a listed company. They are <strong>not ranked</strong> — listed here so the census still adds up.</p>
+  <h2 id="excluded-heading">Set aside after manual verification</h2>
+  <p>These rows recorded no token in the snapshot but turned out to already have one, or not to be protocols at all. Off-watchlist rows are <strong>not ranked</strong> and listed here so the census still adds up. Watchlist rows in the same state stay on the board for coverage, flagged "Token already trades" with a skip verdict — use the status filter to see them.</p>
   <table id="excluded-table">
     <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th>Token</th><th>Reason</th></tr></thead>
     <tbody id="excluded-body"></tbody>
@@ -80,27 +83,25 @@
   <h2>Methodology &amp; caveats</h2>
   <h3>How the board was built</h3>
   <ol>
-    <li><strong>Token mapping.</strong> Symbol + parent filter over the 480-row draft universe from the 10 Dec 2026 DefiLlama snapshot: a row counts as tokenized when its own symbol is a traded token or a sibling under the same parent protocol has one. 237 rows out, 243 candidates, 0 ambiguous. The method reproduces 36/38 manually verified verdicts from 22 Nov (the other two left the universe: Balancer V3 fell below $5M TVL; marginfi LST left the snapshot).</li>
-    <li><strong>Trap removal.</strong> 21 candidates were flagged as traps (name is itself a known token/stablecoin, a staked/wrapped asset, or a bridge) — they hold $23,805M of the $44,088M candidate TVL, more than half. 222 clean candidates remain.</li>
-    <li><strong>Value model (v2, M3).</strong> Log-log OLS fitted on 91 traded tokens on 21 Nov 2026 (TVL &ge; $5M, mcap &gt; 0, no CEX / Canonical Bridge / Bridge, no ratio outliers). Held-out (train 73 / test 18): median factor error <strong>2.00&times;</strong>, 50.0% within 2&times;, 66.7% within 5&times;. A re-fit on the 10 Dec snapshot (n=87) did <em>not</em> replace it: its held-out test (n=17) could not distinguish the four specs (2.54&ndash;2.87&times;) and the growth coefficient flipped sign, so the frozen 21 Nov beta is retained — see dossier.json.</li>
-    <li><strong>Revenue check (v3).</strong> Adding 30d revenue made the model worse (2.09&ndash;2.26&times; vs 2.00&times;), so v2 stays. Revenue per row is still shown where available (24 Nov data, 16-day lag vs this snapshot).</li>
-    <li><strong>Manual verification (11 Dec 2026).</strong> The top 30 clean candidates by implied value were checked against public web sources (carrying the 25 Nov and 8 Dec verdicts). 10 rows were excluded as already tokenized, Galaxy Curation was held in reserve (listed parent, not promoted to the top 10), and 4 new names were verified — Stellar DeFi Hub and Figure Markets Exchange tokenless, R25 and stHYPE kept with a receipt-token caveat.</li>
-    <li><strong>Farm plans.</strong> One costed plan per ranked row: steps, estimated gas (Nov 2026 chain averages), standard $5,000 test capital, 5% p.a. opportunity cost over 6 months ($125), break-even airdrop value, and a farm / thin / skip verdict. No fee, APY or airdrop value is invented.</li>
+    <li><strong>Token mapping.</strong> From the sealed snapshot's own fields: a protocol that records a token (gecko_id, symbol or mcap present) is set aside, as are CEX and Canonical Bridge rows and wrapped/bridged-name rows. Candidates whose name is itself a known token/stablecoin, a staked/wrapped asset or a bridge are trap-flagged out — the naive "no mcap" board crowns Binance CEX and WBTC, and this step is what stops that. The census above accounts for every protocol.</li>
+    <li><strong>Value model (v2, M3).</strong> Log-log OLS fitted on 91 traded tokens (21 Nov 2026, TVL &ge; $5M, mcap &gt; 0, no CEX / Canonical Bridge / Bridge, no ratio outliers): size, 7-day growth, maturity and chain breadth. Held-out (train 73 / test 18): median factor error <strong>2.00&times;</strong>, 50.0% within 2&times;, 66.7% within 5&times;. A re-fit on a fresher snapshot (10 Dec, n=87) did <em>not</em> replace it: its held-out test (n=17) could not distinguish the four specs (2.54&ndash;2.87&times;) and the growth coefficient flipped sign, so the frozen beta is retained. Adding 30d revenue (v3) also made it worse (2.09&ndash;2.26&times;), so v2 stays.</li>
+    <li><strong>Manual verification (Nov&ndash;Dec 2026).</strong> Top candidates were checked against public web sources, row by row, with the source recorded in each detail view. It caught what the snapshot cannot: Bittensor dTAO, Hive and Lofty already trade; Galaxy Curation's parent is Nasdaq-listed; and three launches that happened <em>after</em> the sealed snapshot — Doppler (XDP), Saturn (STRN) and BitFi (BFI) — which is the radar working as intended, flagged rather than hidden.</li>
+    <li><strong>Farm plans.</strong> One costed plan per row: concrete steps by category and chain, estimated gas (Nov 2026 chain averages), standard $5,000 test capital, 5% p.a. opportunity cost over 6 months ($125), break-even airdrop value, and a farm / thin / skip verdict. No fee, APY or airdrop value is invented.</li>
+    <li><strong>Deterministic.</strong> main.ts reads only the snapshot, uses no network, no clock and no randomness; two runs write byte-identical board.json, data.js and dossier.json. Ages are measured from the snapshot's own date.</li>
   </ol>
   <h3>Caveats — read before trusting the ranking</h3>
   <ul>
-    <li>Held-out test is only <strong>n=18</strong>: small differences between model variants are noisy. Treat the ranking as indicative, not decisive.</li>
-    <li>Risk Curators (29 clean candidates, including the top 2 by TVL) have only <strong>1 traded comp</strong> (Api3, an oracle, not a curator); Onchain Capital Allocator has only 3 (Concrete 0.030, Grove 0.005, Enzyme 0.047). Top-of-board values are weakly anchored to same-category comps.</li>
-    <li><strong>Defi Saver (#3) is fragile:</strong> its rank rests on a +93% change_7d surge; TVL held ~$402&ndash;427M for 4 days, but if it falls back to ~$210&ndash;235M the implied value drops to ~$13M. <strong>Stellar DeFi Hub (#16) is fragile too:</strong> TVL swung $53&ndash;93M within days on a +152% change_7d spike that is already partly reversing.</li>
-    <li>Revenue is dated 24 Nov vs snapshot 10 Dec (16-day lag); the direct revenue endpoint returned HTTP 500 on 24 Nov, so the overview feed was used.</li>
-    <li>Only the top 30 rows were manually verified; the remaining ~190 ranked rows are <em>candidate_unverified</em> — model rank only. Two newly tokenized names (Doppler Finance XDP, Saturn STRN) were caught by the fresh snapshot's mcap field; a third, BitFi Basis (BFI, launched on Kraken 20 Nov), was caught only by manual verification — DefiLlama still shows no mcap for it.</li>
-    <li>Farm-plan gas figures are chain-average estimates; airdrop values are unknown and never invented.</li>
-    <li>The official kit was <strong>not used</strong>: the dashboard is built from scratch, so it does not include the kit's vendor component.</li>
+    <li>Held-out test is only <strong>n=18</strong>: small differences between model variants are noisy. Treat the ranking as indicative, not decisive; a 2&times; median error means neighbouring ranks are not meaningfully separated.</li>
+    <li>Risk Curators (including the top rows by TVL) have only <strong>1 traded comp</strong> (Api3, an oracle, not a curator); Onchain Capital Allocator has only 3. Top-of-board values are weakly anchored to same-category comps.</li>
+    <li><strong>change_7d is a noisy growth proxy</strong>, clipped to [&minus;60%, +100%]. Rows flagged &#9888; rest on extreme 7-day moves; if TVL falls back, their rank falls with it. Try the growth slider at 0 to see the size-only board.</li>
+    <li>Only the top candidates were manually verified; rows marked <em>Unverified</em> are model rank only — check token status before farming. A protocol that records no token in the snapshot may still have one the record does not carry.</li>
+    <li>Receipt-token rows (LsETH, ONyc, tsTON, rcUSD, stHYPE) already issue a traded receipt; the thesis is a future governance token, which may never come.</li>
+    <li>Farm-plan gas figures are chain-average estimates; airdrop values are unknown and never invented. Break-even is only the cost a future distribution must cover.</li>
   </ul>
 </section>
 
 <footer>
-  <p>Token Radar (token-radar-01) &middot; snapshot 10 Dec 2026 &middot; built 11 Dec 2026 without the kit &middot; model v2 M3 (frozen 21 Nov beta) &middot; see dossier.json for the full build record.</p>
+  <p id="footer-line"></p>
 </footer>
 
 <aside id="drawer" aria-label="Protocol detail" hidden>
@@ -108,6 +109,7 @@
   <div id="drawer-body"></div>
 </aside>
 
+<script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

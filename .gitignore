@@ -2,9 +2,19 @@
 __pycache__/
 *.py[cod]
 
-# Kit resmi TIDAK BOLEH masuk repo: tarball unverified (sha256 tidak cocok
-# dengan bundle_sha256 di kit.json) dan tidak pernah diekstrak/dipakai.
+# Kit resmi: tarball tidak masuk repo entri (vendor/makefun-board.ts adalah
+# satu-satunya file kit yang disalin, sesuai kontrak bounty).
 references/kit.tar.gz
+
+# Data mentah multi-MB: provenance ada di analysis/ + data/summary-*.json.
+data/leaderboard-*.json
+data/protocols-*.json
+data/fees-overview-*.json
+data/revenue-overview-*.json
+references/
+
+# Output lokal main.ts
+out/
 
 # OS / editor
 .DS_Store

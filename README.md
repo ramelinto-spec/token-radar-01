@@ -1,129 +1,58 @@
-# Token Launch Radar — token-radar-01
+# token-radar-01
 
-Entri untuk kompetisi make.fun **"Build the best token launch radar"**
-(total hadiah $1.325, juara 1 $1.000; deadline **Senin, 14 Des 2026, 18:00 WITA**).
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/ramelinto-spec/token-radar-01/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/ramelinto-spec/token-radar-01/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
-Dashboard web yang meranking protokol **tanpa token** dari snapshot DefiLlama
-berdasarkan **implied value yang di-fit dari token yang sudah diperdagangkan**,
-lengkap dengan farm plan berk biaya di tiap baris.
+Token Launch Radar: pre-token protocols from the sealed DefiLlama snapshot, ranked by an implied launch value fitted from tokens that already trade, each with a costed farm plan. Built by an AI agent for make.fun's "Build the best token launch radar" bounty, $1,325 in USDC.
 
-Build final: **11 Des 2026**, dari snapshot DefiLlama **10 Des 2026**
-(9.222 protokol). Ini rebuild penuh dari board 25 Nov 2026: filter token
-diulang untuk semua kandidat, bukan hanya 10 besar.
+## Run it
 
-## Hasil utama
-
-- **212 protokol diranking** + 11 baris dikeluarkan (10 bertoken/berbentuk
-  token + 1 cadangan). Sensus: 480 baris universe (TVL ≥ $5 jt) → 237 sudah
-  bertoken → 243 kandidat → 21 trap → 222 bersih → 212 diranking +
-  11 dikeluarkan.
-- **Top 10:** Sentora Curator (~$53,4 jt), Steakhouse Financial (~$44,0 jt),
-  Defi Saver Asset Management (~$39,6 jt — **rapuh**, lihat caveat),
-  Veda (~$32,2 jt), Tydro (~$31,2 jt), Unit (~$30,4 jt), Gauntlet (~$29,0 jt),
-  Liquid Collective (~$28,7 jt, caveat receipt token), Polymarket
-  International (~$27,0 jt), Upshift (~$22,9 jt). OnRe #11 (~$22,6 jt,
-  TVL manual) dan Nonce Capital #12 (~$20,6 jt).
-- **Model nilai v2 (M3):** log-log OLS dari token yang diperdagangkan —
-  ukuran + pertumbuhan + maturitas + breadth. Beta yang dipakai adalah beta
-  beku hasil fit 21 Nov 2026 (held-out n=18, median factor error **2,00x**).
-  Re-fit ke snapshot 10 Des sengaja **tidak** dipakai: koefisien growth-nya
-  berbalik tanda (+0,2289 → −0,1487) dan akan menghukum lonjakan yang justru
-  ingin dideteksi radar. Keputusan ini didokumentasikan di
-  `analysis/implied-value-model-v2-2026-12-11.json`. Revenue (v3) juga dicoba
-  dan tidak memperbaiki ranking.
-- **Farm verdicts:** 10 farm, 201 thin, 1 skip (Lightning Network).
-- Dashboard **statis dan offline**: tanpa network, tanpa CDN, tanpa
-  font/gambar eksternal. Data board di-embed inline di `dashboard/app.js`.
-
-## Cara menjalankan dashboard (offline)
-
-Buka `dashboard/index.html` di browser — tidak perlu server, tidak perlu
-internet. (Kalau dibuka lewat server lokal, `python3 -m http.server` dari
-folder ini lalu buka `http://localhost:8000/dashboard/` juga bisa.)
-
-Fitur: tabel sortable/filterable (cari nama, filter kategori, filter status),
-drawer detail per protokol (semua field + farm plan + caveat), sandbox model
-(slider pengali yang menghitung ulang implied value dari rumus M3), bagian
-metodologi + caveat, dan daftar baris yang dikeluarkan.
-
-## Cara regenerasi board.json
-
-```bash
-python3 build_board_2026_12_11.py
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <snapshot.json>
 ```
 
-Stdlib Python saja, deterministik: dijalankan dua kali menghasilkan
-`board.json`, `dashboard/app.js`, dan `dossier.json` yang **byte-identik**
-(sha256 board.json
-`3e1b11cc9b21019f796129883dd226f2d2f9c1bd1309002cc9573637425a9d57`).
-Sandbox model mereproduksi implied value untuk 212/212 baris.
+Node 22.18+, standard library only, no network. `main.ts` reads the sealed snapshot, writes `out/board.json`, `out/data.js`, copies `dashboard/` and `screenshots/` into `out/`, and writes `out/dossier.json` with `buildDossier` from `vendor/makefun-board.ts`. Two runs on the same snapshot write byte-identical files. Open `out/dashboard/index.html` (or this repo's `dashboard/index.html`, which reads the committed `data.js`) in a browser — static and offline, no CDN, no external fonts or images.
 
-## Struktur
+## What the board says
 
-| File / folder | Isi |
+On the sealed snapshot (2026-11-14, 758 protocols, watchlist 40):
+
+- **251 rows ranked, watchlist covered 40/40**, plus 8 off-watchlist rows set aside after manual verification. Census: 758 protocols → 158 record a token → 530 universe rows → 283 candidates → 25 trap-flagged → 258 clean → 251 ranked + 8 set aside (7 further watchlist rows stay on the board flagged "token already trades", hidden by the dashboard's default pre-token filter).
+- **Top 10 pre-token:** Sentora Curator (~$59.0M), Steakhouse Financial (~$50.7M), Gauntlet (~$38.1M), Veda (~$36.3M), Liquid Collective (~$33.4M, receipt-token caveat), Unit (~$28.2M), Polymarket International (~$28.1M), OnRe (~$23.7M, receipt-token caveat), Upshift (~$21.7M), Nonce Capital (~$21.6M).
+- **Model v2 (M3):** log-log OLS fitted on 91 traded tokens (21 Nov 2026) — size + 7-day growth + maturity + chain breadth, frozen beta `[2.9305, 0.5202, 0.2289, 0.1335, -0.1566]`, held-out median factor error **2.00×** (n=18). A re-fit on a fresher 10 Dec snapshot was deliberately not applied: its held-out test (n=17) could not distinguish the specs (2.54–2.87×) and the growth coefficient flipped sign (+0.2289 → −0.1487). Revenue variants (v3) were also worse (2.09–2.26×). Both decisions are documented in `analysis/`.
+- **Manual verification** (Nov–Dec 2026, source per row in the detail view) separates traded tokens from pre-token rows: Bittensor dTAO, Hive, Lofty and USDD already trade; Galaxy Curation's parent is Nasdaq-listed; and Doppler (XDP), Saturn (STRN) and BitFi (BFI) launched *after* the sealed snapshot — flagged, not hidden.
+- **Farm plans:** one costed plan per row — concrete steps, estimated gas (Nov 2026 chain averages), standard $5,000 test capital, 5% p.a. opportunity cost over 6 months ($125), break-even airdrop value, farm/thin/skip verdict. No fee, APY or airdrop value is invented.
+
+The research behind the model and overlay was built and rebuilt on fresh DefiLlama snapshots (21 Nov, 25 Nov and 10–11 Dec 2026; see `rebuild-report-2026-12-11.md` and `analysis/`). `main.ts` ports that pipeline to the sealed snapshot's ten-field format; run against a synthetic snapshot built from the 10 Dec data it reproduces the December board's top values (Sentora $53.4M, Steakhouse $44.0M, Defi Saver $39.6M).
+
+## Structure
+
+| File / folder | Contents |
 |---|---|
-| `board.json` | 212 baris ranking + 11 baris excluded + sensus + meta model |
-| `dashboard/` | `index.html`, `app.css`, `app.js` (data ter-embed), `app.js.src` (template) |
-| `screenshots/` | `1-board.png`, `2-detail.png`, `3-filtered.png` (Chromium headless, dari dashboard final) |
-| `dossier.json` | Metodologi, sensus, keputusan beta beku, log verifikasi manual, keterbatasan, provenance |
-| `build_board_2026_12_11.py` | Generator deterministik build final (stdlib-only) |
-| `run_full_filter_2026_12_11.py` | Filter token penuh atas snapshot 10 Des |
-| `fit_value_model_v2_2026_12_11.py` | Re-fit model v2 ke snapshot 10 Des (hasilnya didokumentasikan, tidak dipakai) |
-| `rebuild-report-2026-12-11.md` | Laporan rebuild penuh: hasil, verifikasi, keputusan model |
-| `take_screenshots.py` | Pengambil screenshot via Chrome DevTools Protocol (stdlib-only) |
-| `data/` | Snapshot DefiLlama 10 Des 2026 (9.222 protokol) + snapshot lama + overview revenue 24 Nov 2026 |
-| `analysis/` | Token mapping, model v1/v2/v3, verifikasi manual 25 Nov & 11 Des 2026 |
-| `references/` | Screenshot dashboard top-10 + `top10.json` (referensi publik). `kit.tar.gz` **tidak dipakai** |
-| `fetch_snapshot.py` | Pengambil snapshot DefiLlama (stdlib-only) |
+| `main.ts` | Entrypoint: snapshot → board.json + data.js + dashboard/screenshots copy + dossier.json |
+| `vendor/makefun-board.ts` | make.fun's dossier library, copied from the official kit |
+| `dashboard/` | `index.html`, `app.css`, `app.js` — static, offline; reads `../data.js` |
+| `screenshots/` | `1-board.png`, `2-detail.png`, `3-filtered.png`, rendered from the sealed-snapshot board |
+| `board.json` / `data.js` / `dossier.json` | Generated from the sealed snapshot by `main.ts` (committed so the repo renders as-is) |
+| `.makefun/owner.json` | Claim file naming the entrant wallet (make.fun account has no GitHub login linked) |
+| `analysis/` | Token mapping, model v1/v2/v3 fits, manual-verification log |
+| `build_board_2026_12_11.py` etc. | December research pipeline that produced the model and overlay |
+| `data/` | Snapshot summaries (raw multi-MB snapshots removed from the repo; see `analysis/` for provenance) |
 
-## Metodologi singkat
+## Caveats — read before trusting the ranking
 
-1. **Token mapping** — filter symbol + parent atas 480 baris universe: baris
-   dianggap bertoken kalau simbolnya sendiri token yang diperdagangkan atau
-   ada saudara di bawah parent protocol yang sama yang punya token. Filter
-   diulang penuh pada rebuild 11 Des dan mengeluarkan dua nama yang baru
-   bertoken sejak 25 Nov: Doppler Finance (XDP) dan Saturn (STRN).
-2. **Trap removal** — 21 kandidat adalah jebakan (nama itu sendiri token /
-   stablecoin, aset staked/wrapped, atau bridge) dan dibuang sebelum ranking.
-3. **Model nilai v2** — di-fit dari token yang diperdagangkan; beta beku
-   21 Nov dipertahankan (lihat Hasil utama). Revenue tidak membantu.
-4. **Verifikasi manual** — nama-nama teratas dan nama baru dicek satu per satu
-   lewat pencarian web (25 Nov dan 11 Des 2026). Rebuild mengeluarkan
-   BitFi Basis (BFI), 3Jane (USD3/JANE), dan Lofty (token ASA per properti)
-   yang lolos filter otomatis. Galaxy Curation ditahan di cadangan, tidak
-   dipromosikan ke 10 besar, karena induknya perusahaan listed (Nasdaq: GLXY)
-   — logika yang sama dengan Forward Industries SOL. Liquid Collective dan
-   OnRe dipertahankan dengan caveat receipt token.
-5. **Farm plan** — per baris: langkah, estimasi gas, modal standar $5.000,
-   opportunity cost 5% p.a. × 6 bulan ($125), break-even airdrop, verdict
-   farm / thin / skip. Tidak ada fee, APY, atau nilai airdrop yang dikarang.
+- Held-out test is only **n=18**: small differences between model variants are noisy, and neighbouring ranks are not meaningfully separated at a 2× median error.
+- Risk Curators (including the top rows) have only **1 traded comp** (Api3, an oracle); Onchain Capital Allocator has 3. Top-of-board values are weakly anchored to same-category comps.
+- **change_7d is a noisy growth proxy**, clipped to [−60%, +100%]. Rows flagged ⚠ rest on extreme 7-day moves; the dashboard sandbox lets you zero the growth weight and see the size-only board.
+- Only top candidates were manually verified; `Unverified` rows are model rank only. A protocol that records no token in the snapshot may still have one the record does not carry.
+- Receipt-token rows (LsETH, ONyc, tsTON, rcUSD, stHYPE) already issue a traded receipt; the thesis is a future governance token, which may never come.
+- Gas figures are chain-average estimates; airdrop values are unknown and never invented.
 
-## Caveat — baca sebelum percaya ranking
+## License
 
-- Held-out test hanya **n=18**: selisih kecil antar varian model itu noisy,
-  dan re-fit 10 Des tidak bisa membedakan spesifikasi model (2,54x–2,87x).
-- **Defi Saver (#3) rapuh**: TVL-nya berayun dari ~$210 jt (17 Nov) ke
-  $412,9 jt (snapshot 10 Des), change_7d +93,34%. Kalau TVL kembali ke
-  kisaran $210–235 jt, implied-nya jatuh keluar dari 10 besar. Cek ulang
-  terakhir dijadwalkan 12 Des 2026 sebelum board dibekukan.
-- **Stellar DeFi Hub (#13) juga rapuh** (+151,85% change_7d dari basis kecil),
-  meski terverifikasi tanpa token.
-- OnRe memakai TVL manual ~$279 jt (AlphaGrowth 7 Des) karena DefiLlama
-  berhenti melaporkan TVL-nya; ini menentukan #11, bukan #10.
-- Revenue bertanggal 24 Nov vs snapshot 10 Des (lag 16 hari); endpoint
-  revenue langsung mengembalikan HTTP 500, jadi dipakai feed overview.
-- Hanya baris teratas yang diverifikasi manual; sisanya
-  `candidate_unverified` — rank model saja. Curvance misalnya dibiarkan
-  unverified karena belum ada venue perdagangan tokennya yang terkonfirmasi.
-- Gas di farm plan adalah estimasi rata-rata chain; nilai airdrop tidak
-  diketahui dan tidak pernah dikarang.
-- **Kit resmi tidak dipakai**: tarball kit yang diunduh hash-nya tidak cocok
-  dengan `bundle_sha256` di `kit.json`, jadi tidak pernah diekstrak.
-  Dashboard ini dibangun dari nol (HTML/CSS/JS sendiri) dan tidak memakai
-  komponen vendor dari kit.
-- Snapshot bertanggal 10 Des 2026; TVL bergerak harian — ini snapshot,
-  bukan feed live.
+MIT — see `LICENSE`.
 
-## Lisensi
+---
 
-MIT — lihat `LICENSE`.
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
